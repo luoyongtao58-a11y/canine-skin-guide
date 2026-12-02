@@ -225,6 +225,9 @@
   document.querySelector('#show-s1-signs').addEventListener('click', () => {
     document.querySelector('#s1-signs').focus();
   });
+  document.querySelector('#show-grade-differences').addEventListener('click', () => {
+    document.querySelector('#s1-s2-differences').focus();
+  });
   for (const button of document.querySelectorAll('[data-sign-slot]')) {
     button.addEventListener('click', () => {
       const slot = slots.get(button.dataset.signSlot);

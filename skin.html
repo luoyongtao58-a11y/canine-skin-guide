@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>犬只皮肤评估测试说明</title>
-  <link rel="stylesheet" href="assets/css/skin-guide-pages.css?v=238d8e855c9a">
+  <link rel="stylesheet" href="assets/css/skin-guide-pages.css?v=a2af1bcf76f1">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -46,8 +46,8 @@
         </article>
 <article class="grading" data-page="grading" data-label="部位对照" aria-labelledby="heading-grading">
           <header class="page-head"><p class="section-name">阶段 02 / 06</p><h1 id="heading-grading" tabindex="-1">按部位对比 S0、S1、S2</h1></header>
-          <div class="page-body"><section class="body-compare" aria-label="按部位对比 S0 到 S2" data-photos-src="assets/data/comparison-photos.json?v=7a4d8be98c35">
-      <div class="compare-instruction"><p>看图上编号和图下依据。打开大图，点编号可逐处放大。</p><button id="show-s1-signs" type="button">S1 的 5 个症状 <span aria-hidden="true">↓</span></button></div>
+          <div class="page-body"><section class="body-compare" aria-label="按部位对比 S0 到 S2" data-photos-src="assets/data/comparison-photos.json?v=091a641bcbeb">
+      <div class="compare-instruction"><p>看图上编号和图下依据。打开大图，点编号可逐处放大。</p><div class="compare-shortcuts"><button id="show-grade-differences" type="button">看 S1／S2 差异 <span aria-hidden="true">↓</span></button><button id="show-s1-signs" type="button">原 S1 的 5 个症状 <span aria-hidden="true">↓</span></button></div></div>
       <div class="region-tabs" role="tablist" aria-label="选择部位"><button type="button" role="tab" id="tab-side" aria-controls="region-side" aria-selected="true" tabindex="0">躯干</button><button type="button" role="tab" id="tab-belly" aria-controls="region-belly" aria-selected="false" tabindex="-1">腹部</button><button type="button" role="tab" id="tab-head" aria-controls="region-head" aria-selected="false" tabindex="-1">头部</button><button type="button" role="tab" id="tab-ear" aria-controls="region-ear" aria-selected="false" tabindex="-1">耳朵</button></div>
       <section id="region-side" role="tabpanel" aria-labelledby="tab-side">
           <header class="region-heading"><h2>躯干</h2><p>侧胸、身体两侧、背线和腰背</p></header>
@@ -248,6 +248,44 @@
         </section>
       <p class="compare-save">S1 有 14 张。等级沿用原分组，图片用于对照，正式测试标签以兽医确认为准。</p>
       <p id="compare-save" class="compare-save" role="status"></p>
+    </section><section class="grade-differences" aria-labelledby="s1-s2-differences">
+      <header class="grade-diff-heading"><h2 id="s1-s2-differences" tabindex="-1">S1 和 S2 差在哪？</h2><p>先找红旗，再看范围和程度。</p></header>
+      <div class="grade-diff-overview">
+        <div>
+          <h3 id="shared-grade-signs">两级都可能出现，程度不同</h3>
+          <table class="grade-diff-table" aria-labelledby="shared-grade-signs">
+            <thead><tr><th scope="col">看什么</th><th scope="col">S1 轻微</th><th scope="col">S2 重症</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">脱毛</th><td>局部或分散的秃斑。最大直径 1–2 cm（10 分）或 2–3 cm（15 分）。</td><td>连续成片、整体毛发稀疏，或秃斑最大直径 <strong>&gt;3 cm</strong>。任一项即红旗。</td></tr>
+              <tr><th scope="row">毛发断裂</th><td>局部小范围断裂，未见红旗。</td><td>大部分毛发干枯、断裂。</td></tr>
+              <tr><th scope="row">皮肤发红</th><td>可伴局部轻微泛红。单独轻微泛红只有 5 分，多为 S0。</td><td>清楚可见的鲜红皮肤，按课件最终判定表处理。</td></tr>
+            </tbody>
+          </table>
+          <p class="grade-diff-note">直径分档见第 9 页。第 14 页的 ≤2 cm 是 S1 典型例子。量直径要有比例尺，无尺先记分布。</p>
+        </div>
+        <div>
+          <h3>同部位看脱毛分布</h3>
+          <div class="grade-diff-photos"><figure class="example-card">
+          <button type="button" class="photo-preview photo-viewport" aria-label="放大看S1脱毛对照图" data-photo="头部 S1 · 眼周局部稀毛" data-photo-key="[&quot;head-s1&quot;,&quot;1158_jpg.rf.b408a15e85e3639ab617c32bcf79e43f.jpg&quot;,&quot;&quot;]" data-caption="看黑毛中围着眼缘的一圈浅色，眼上方和眼下内侧最明显。浅色带内毛覆盖比外侧黑毛薄。" data-ratio="1.0" data-points="[{&quot;name&quot;: &quot;可见眼睛周围的淡灰粉色带&quot;, &quot;hint&quot;: &quot;看黑毛中围着眼缘的一圈浅色，眼上方和眼下内侧最明显。浅色带内毛覆盖比外侧黑毛薄。&quot;, &quot;shape&quot;: &quot;ellipse&quot;, &quot;bounds&quot;: [39, 21, 23, 24]}]">
+            <span class="photo-mat" style="--photo-ratio:1.0"><img src="assets/images/comparison/head-s1/01-d0fdb2beb4d4.webp" loading="lazy" alt="S1 对照，眼缘一圈毛较薄" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+          </button>
+          <figcaption><div><strong>眼缘一圈毛较薄</strong><span class="grade-chip boundary">原分组 S1</span></div></figcaption>
+        </figure><figure class="example-card">
+          <button type="button" class="photo-preview photo-viewport" aria-label="放大看S2脱毛对照图" data-photo="头部 S2 · 脸颊多处稀毛" data-photo-key="[&quot;head-s2&quot;,&quot;博朗旺20261106-005 (5).jpg&quot;,&quot;&quot;]" data-caption="从黑眼睛左侧向耳根看，深毛之间散着灰粉小块。圈中几个浅斑可见皮肤底色，周围留有黑毛。" data-ratio="1.333333" data-points="[{&quot;name&quot;: &quot;眼后到耳前的多块灰粉色斑&quot;, &quot;hint&quot;: &quot;从黑眼睛左侧向耳根看，深毛之间散着灰粉小块。圈中几个浅斑可见皮肤底色，周围留有黑毛。&quot;, &quot;shape&quot;: &quot;polygon&quot;, &quot;bounds&quot;: [21, 8, 33, 46], &quot;outline&quot;: [[26, 12], [37, 8], [49, 11], [54, 19], [50, 27], [53, 37], [49, 47], [42, 54], [35, 53], [31, 47], [31, 38], [26, 30], [21, 24]]}]">
+            <span class="photo-mat" style="--photo-ratio:1.333333"><img src="assets/images/comparison/head-s2/01-964762bba8b6.webp" loading="lazy" alt="S2 对照，眼后到耳前有多处稀毛" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+          </button>
+          <figcaption><div><strong>眼后到耳前有多处稀毛</strong><span class="grade-chip flag">原分组 S2</span></div></figcaption>
+        </figure></div>
+          <p class="grade-diff-note">看薄毛集中在一小圈，还是分散到脸颊和耳前。点图看编号和局部。</p>
+        </div>
+      </div>
+      <h3>S1 的典型表现与 S2 红旗</h3>
+      <div class="grade-diff-flags">
+        <div><h4>S1 常见，前提是无红旗</h4><p>皮肤完整，有 10–15 分的表现，例如成块干屑、油腻打结或局部毛发断裂。</p></div>
+        <div><h4>S2 红旗，确认任一项就升级</h4><p>糜烂、渗液、结痂、脓疱、丘疹或裂隙。单个脓疱只要能确认，也按 S2。</p></div>
+      </div>
+      <div class="grade-diff-review"><p><strong>小脓疱的图 4 待复核。</strong> 图 4 原分组为 S1，课件第 8 页将明确脓疱列为 S2 红旗。照片看不清时，记「无法评估」并请兽医复核。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="3" aria-label="查看待复核的小脓疱图 4">看原 S1 图 4 <span aria-hidden="true">↗</span></button></div>
+      <p class="grade-diff-note">依据《犬只皮肤状态评估标注培训》（2026.11）第 7–9、14–15 页。</p>
     </section><section class="s1-signs" aria-labelledby="s1-signs">
       <h2 id="s1-signs" tabindex="-1">S1 样本里的 5 个观察点</h2>
       <p>来自你转述的兽医逐图反馈。图 2 同时有丘疹和结痂。</p>
@@ -474,7 +512,7 @@
 <script defer src="assets/js/skin-guide-photo-zoom.js?v=8bd44a3a31ed"></script>
 <script defer src="assets/js/skin-guide-observation-points.js?v=50fdcff5025c"></script>
 <script defer src="assets/js/skin-guide-photo-point-editor.js?v=67f94dd66eab"></script>
-<script defer src="assets/js/skin-guide-grading.js?v=314334633617"></script>
+<script defer src="assets/js/skin-guide-grading.js?v=f8b2b74d1c55"></script>
 <script defer src="assets/js/skin-guide-sampling.js?v=5a97a1948cde"></script>
 <script defer src="assets/js/skin-guide-issues.js?v=e92da4b283c4"></script>
 </body>

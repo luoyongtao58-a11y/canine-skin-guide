@@ -145,8 +145,9 @@ thead { background: var(--pale); color: var(--quiet); }
 .action-list small { display: block; color: var(--accent-ink); font-weight: 500; }
 
 .compare-instruction { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; color: var(--quiet); font-size: 14px; }
-.compare-instruction button, .s1-signs li button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
-.compare-instruction button:hover, .s1-signs li button:hover { text-decoration: underline; }
+.compare-shortcuts { display: flex; flex-wrap: wrap; column-gap: 16px; }
+.compare-instruction button, .s1-signs li button, .grade-diff-review button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
+.compare-instruction button:hover, .s1-signs li button:hover, .grade-diff-review button:hover { text-decoration: underline; }
 .region-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: var(--pale); }
 .region-tabs button { min-height: 43px; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; color: var(--quiet); background: transparent; font-size: 14px; white-space: nowrap; }
 .region-tabs button:hover { background: var(--white); }
@@ -208,6 +209,27 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 .compare-prompts { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 9px 0 0; font-size: 13px; color: var(--quiet); }
 .compare-prompts strong { color: var(--accent-ink); }
 .compare-save { color: var(--quiet); font-size: 12px; margin-top: 4px; }
+.grade-differences { margin-top: 20px; padding: clamp(12px, 2vw, 22px); border: 1px solid var(--line); border-radius: 9px; background: var(--white); }
+.grade-diff-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 14px; margin-bottom: 12px; }
+.grade-diff-heading h2 { color: var(--accent-ink); font-size: 22px; line-height: 1.35; }
+.grade-diff-heading h2:focus { outline: 2px solid var(--accent); outline-offset: 5px; }
+.grade-diff-heading p, .grade-diff-note { color: var(--quiet); font-size: 13px; }
+.grade-diff-overview { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 12px 20px; margin-bottom: 14px; }
+.grade-differences h3 { margin-bottom: 6px; color: var(--accent-ink); font-size: 16px; }
+.grade-diff-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.grade-diff-table :is(th, td) { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.grade-diff-table th[scope='row'] { min-width: 5.2em; color: var(--accent-ink); }
+.grade-diff-table thead th { background: var(--pale); }
+.grade-diff-table thead th:nth-child(2) { width: 43%; color: var(--amber); background: var(--amber-field); }
+.grade-diff-table thead th:nth-child(3) { width: 39%; color: #843e47; background: #f8ecee; }
+.grade-diff-note { margin-top: 7px; line-height: 1.55; }
+.grade-diff-photos, .grade-diff-flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.grade-diff-photos .photo-preview { aspect-ratio: 1; }
+.grade-diff-flags > div { padding: 9px 11px; border-radius: 6px; color: var(--amber); background: var(--amber-field); font-size: 14px; }
+.grade-diff-flags > div + div { color: #713544; background: #f8ecee; }
+.grade-diff-flags h4 { margin: 0 0 3px; font-size: 15px; }
+.grade-diff-review { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; margin-top: 10px; padding: 6px 10px; border-inline-start: 3px solid var(--control); background: var(--pale); font-size: 14px; }
+.grade-diff-review p { flex: 1 1 25ch; }
 .s1-signs { margin-top: 22px; padding: 19px clamp(12px, 2vw, 22px); border: 1px solid var(--line); border-radius: 9px; background: var(--pale); }
 .s1-signs h2 { color: var(--accent-ink); font-size: 21px; line-height: 1.35; }
 .s1-signs h2:focus { outline: 2px solid var(--accent); outline-offset: 5px; }
@@ -499,6 +521,8 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 }
 
 @media (max-width: 800px) {
+  .grade-diff-overview { grid-template-columns: minmax(0, 1fr); }
+  .grade-diff-photos { max-width: 470px; }
   .layout { display: block; width: calc(100% - 28px); margin: 12px auto 26px; }
   .topbar-inner { width: calc(100% - 28px); min-height: 55px; }
   .rail { display: none; }
@@ -515,6 +539,10 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 }
 
 @media (max-width: 610px) {
+  .grade-diff-table { font-size: 13px; }
+  .grade-diff-table :is(th, td) { padding: 6px 5px; }
+  .grade-diff-table th[scope='row'] { min-width: 3em; }
+  .grade-diff-flags { grid-template-columns: minmax(0, 1fr); }
   .overview-stats > div { padding: 10px 6px; }
   .overview-stats dd { font-size: 24px; }
   .overview-stats dt, .overview-stats small { font-size: 12px; }
