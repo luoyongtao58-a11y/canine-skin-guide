@@ -237,7 +237,9 @@
     summary.focus();
   });
   document.querySelector('#show-grade-differences').addEventListener('click', () => {
-    document.querySelector('#s1-s2-differences').focus();
+    const heading = document.querySelector('#s1-s2-differences');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
   });
   for (const button of document.querySelectorAll('[data-sign-slot]')) {
     button.addEventListener('click', () => {
