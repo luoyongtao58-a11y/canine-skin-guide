@@ -8,6 +8,12 @@
   const fullViewport = dialog.querySelector('.photo-full-viewport');
   const fullMat = fullViewport.querySelector('.photo-mat');
   const fullTarget = fullViewport.querySelector('.photo-target');
+  const pointLayer = fullViewport.querySelector('.photo-evidence-layer');
+  const pointPanel = document.querySelector('#photo-points');
+  const pointList = document.querySelector('#photo-point-list');
+  const pointCaption = document.querySelector('#photo-point-caption');
+  const sourceCaption = document.querySelector('#photo-caption');
+  const cropTitle = document.querySelector('#photo-crop-title');
   const boxToggle = document.querySelector('#toggle-photo-box');
   const adjustButton = document.querySelector('#adjust-photo-box');
   const boxEditor = document.querySelector('#photo-box-editor');
@@ -27,6 +33,8 @@
   const boxStoragePrefix = 'canine-skin-photo-box:v1:';
   const boxOverrides = new Map();
   let activePhoto;
+  let activePoint = 0;
+  let showingOverview = false;
   let draftBox;
   let drag;
 
@@ -111,13 +119,30 @@
   }
 
   function renderDialogBox(box) {
-    drawOutline(fullTarget, box);
-    boxToggle.hidden = !box || !boxEditor.hidden;
-    boxToggle.setAttribute('aria-pressed', 'true');
-    cropPanel.hidden = !box;
+    const points = activePhoto.photo.points ?? [];
+    const editing = !boxEditor.hidden;
+    const point = !editing && !showingOverview ? points[activePoint] : undefined;
+    pointLayer.hidden = !point;
+    pointPanel.hidden = editing || !points.length;
+    pointCaption.hidden = !point;
+    if (point) pointCaption.textContent = point.hint;
+    sourceCaption.hidden = Boolean(point);
+
+    for (const element of [...pointLayer.querySelectorAll('[data-point-index]'), ...pointList.children]) {
+      const selectedPoint = Boolean(point) && Number(element.dataset.pointIndex) === activePoint;
+      element.classList.toggle('is-active', selectedPoint);
+      if (element.tagName === 'BUTTON') element.setAttribute('aria-pressed', String(selectedPoint));
+    }
+    drawOutline(fullTarget, point ? undefined : box);
+    boxToggle.hidden = !box || editing;
+    boxToggle.setAttribute('aria-pressed', String(!fullTarget.hidden));
+
+    const crop = point ? cropAroundPoint(point) : box;
+    cropPanel.hidden = !crop;
+    cropTitle.textContent = point ? `观察点 ${activePoint + 1} · 局部放大` : '框内放大';
     resetCropZoom();
-    if (!box) return;
-    const [left, top, width, height] = box;
+    if (!crop) return;
+    const [left, top, width, height] = crop;
     const cropMat = cropPanel.querySelector('.photo-mat');
     cropMat.style.setProperty('--photo-ratio', activePhoto.photo.ratio * width / height);
     Object.assign(cropPhoto.style, {
@@ -129,18 +154,43 @@
 
   function showImage(photo, alt, title, caption, key) {
     activePhoto = {photo, key};
+    activePoint = 0;
+    showingOverview = false;
     const box = savedBox(key, photo.box);
     setBoxEditor(false);
     resetFullZoom();
     boxStatus.hidden = true;
     renderPhoto(fullViewport, photo, box);
+    drawPhotoPoints(fullViewport, photo.points ?? [], true);
+    pointList.replaceChildren();
+    (photo.points ?? []).forEach((point, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.pointIndex = String(index);
+      const number = document.createElement('span');
+      number.className = 'photo-point-number';
+      number.textContent = index + 1;
+      button.append(number, point.name);
+      pointList.append(button);
+    });
     renderDialogBox(box);
     fullPhoto.alt = alt;
     document.querySelector('#photo-title').textContent = title;
-    document.querySelector('#photo-caption').textContent = caption;
+    sourceCaption.textContent = caption;
     adjustButton.textContent = box ? '调整观察框' : '添加观察框';
     dialog.showModal();
   }
+
+  function selectPoint(event) {
+    const button = event.target.closest('button[data-point-index]');
+    if (!button) return;
+    activePoint = Number(button.dataset.pointIndex);
+    showingOverview = false;
+    resetFullZoom();
+    renderDialogBox(savedBox(activePhoto.key, activePhoto.photo.box));
+  }
+  pointList.addEventListener('click', selectPoint);
+  pointLayer.addEventListener('click', selectPoint);
 
   function setBoxEditor(enabled) {
     boxEditor.hidden = !enabled;
@@ -190,8 +240,9 @@
       if (current && photoKey(id, current) === key) renderSlot(slot);
     }
     for (const preview of previews) {
-      if (preview.dataset.photoKey === key) drawOutline(preview.querySelector('.photo-target'), override ?? photo.box);
+      if (preview.dataset.photoKey === key) drawOutline(preview.querySelector('.photo-target'), override);
     }
+    showingOverview = Boolean(draftBox);
     restoreViewingMode();
     boxStatus.hidden = false;
     boxStatus.textContent = persisted ? '已保存在当前浏览器。' : '已显示调整，刷新前有效。';
@@ -242,13 +293,17 @@
   for (const preview of previews) {
     const key = preview.dataset.photoKey;
     const original = preview.dataset.box.split(',').map(Number);
-    drawOutline(preview.querySelector('.photo-target'), savedBox(key, original));
+    const points = JSON.parse(preview.dataset.points);
+    const currentBox = savedBox(key, original);
+    drawOutline(preview.querySelector('.photo-target'), currentBox === original ? undefined : currentBox);
+    drawPhotoPoints(preview, points);
     preview.addEventListener('click', () => {
       const image = preview.querySelector('img');
       const photo = {
         src: image.src,
         ratio: Number(preview.dataset.ratio),
         box: original,
+        points,
       };
       showImage(photo, image.alt, preview.dataset.photo, preview.dataset.caption, key);
     });
@@ -264,6 +319,11 @@
     });
   }
   boxToggle.addEventListener('click', () => {
+    if (activePhoto.photo.points?.length) {
+      showingOverview = !showingOverview;
+      renderDialogBox(savedBox(activePhoto.key, activePhoto.photo.box));
+      return;
+    }
     fullTarget.hidden = !fullTarget.hidden;
     boxToggle.setAttribute('aria-pressed', String(!fullTarget.hidden));
   });
@@ -293,7 +353,10 @@
     const index = selected.get(id) ?? 0;
     const photo = items[index];
     const view = slot.querySelector('.slot-view');
-    renderPhoto(view, photo, savedBox(photoKey(id, photo), photo.box));
+    const points = photo.points ?? [];
+    const box = savedBox(photoKey(id, photo), photo.box);
+    renderPhoto(view, photo, points.length && box === photo.box ? undefined : box);
+    drawPhotoPoints(view, points);
     view.querySelector('img').alt = photo.title ? `${slot.dataset.label}，${photo.title}` : `${slot.dataset.label}自选图`;
     view.hidden = false;
     slot.querySelector('.slot-empty').hidden = true;
@@ -304,7 +367,9 @@
     pick.textContent = media.has(id) ? '更换自选图' : '添加自选图';
     pick.setAttribute('aria-label', `${media.has(id) ? '更换' : '添加'}${slot.dataset.label}自选图`);
     slot.querySelector('.slot-cue').textContent = photo.title || (photo === media.get(id) ? '自选图' : '待补判读');
-    slot.querySelector('.slot-caption').textContent = photo.hint || '请在下方写下观察到的位置和变化。';
+    slot.querySelector('.slot-caption').textContent = points.length
+      ? `1 · ${points[0].name}。 ${points[0].hint}`
+      : photo.hint || '请在下方写下观察到的位置和变化。';
     slot.querySelector('.slot-evidence').hidden = false;
   }
 

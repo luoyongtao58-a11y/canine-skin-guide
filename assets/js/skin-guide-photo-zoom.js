@@ -73,7 +73,7 @@ function bindPhotoZoom(viewport, controls) {
   }, {passive: false});
 
   viewport.addEventListener('pointerdown', event => {
-    if (event.defaultPrevented || event.button !== 0 || scale === 1 || pan) return;
+    if (event.defaultPrevented || event.target?.closest('button') || event.button !== 0 || scale === 1 || pan) return;
     const bounds = measure();
     viewport.setPointerCapture(event.pointerId);
     pan = {id: event.pointerId, clientX: event.clientX, clientY: event.clientY, x, y, bounds};
