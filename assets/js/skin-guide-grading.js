@@ -112,11 +112,13 @@
     resetCropZoom();
     if (!point) return;
     cropTitle.textContent = `观察点 ${activePoint + 1} · 局部放大`;
-    const [left, top, width, height] = cropAroundPoint(point);
+    const cropBounds = cropAroundPoint(point);
+    const [left, top, width, height] = cropBounds;
     cropPanel.querySelector('.photo-mat').style.setProperty('--photo-ratio', activePhoto.photo.ratio * width / height);
     Object.assign(cropPhoto.style, {
       left: `${-100 * left / width}%`, top: `${-100 * top / height}%`,
       width: `${10000 / width}%`, height: `${10000 / height}%`,
+      clipPath: photoPointClip(point, cropBounds),
     });
     if (cropPhoto.getAttribute('src') !== activePhoto.photo.src) cropPhoto.src = activePhoto.photo.src;
   }

@@ -263,7 +263,7 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 .zoomable-photo .photo-mat { transform-origin: 0 0; }
 .zoomable-photo.is-zoomed { cursor: grab; touch-action: none; }
 .zoomable-photo.is-panning { cursor: grabbing; }
-.photo-detail { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--pale); }
+.photo-detail { min-width: 0; padding: 8px 0 0; }
 #photo-points { margin-bottom: 8px; }
 #photo-points h3 { margin: 0 0 4px; color: var(--accent-ink); font-size: 15px; }
 .photo-point-list { display: grid; gap: 3px; }
@@ -278,7 +278,7 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 .photo-point-fields :is(input, textarea) { width: 100%; min-height: 36px; border: 1px solid var(--control); border-radius: 5px; padding: 4px 6px; background: var(--white); color: var(--ink); font: inherit; font-size: 14px; }
 #photo-points:not([hidden]) + #photo-crop-panel .crop-viewport { height: clamp(125px, 28dvh, 280px); }
 #photo-crop-panel figcaption { margin-bottom: 5px; color: var(--accent-ink); font-size: 14px; font-weight: 700; }
-.crop-viewport { height: clamp(138px, 34dvh, 345px); background: #efebf0; border-radius: 5px; }
+.crop-viewport { height: clamp(138px, 34dvh, 345px); }
 .crop-viewport .photo-mat { overflow: hidden; }
 .crop-viewport img { inset: auto; max-width: none; }
 #photo-caption { font-size: 15px; color: var(--ink); }

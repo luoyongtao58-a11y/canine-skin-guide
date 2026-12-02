@@ -83,11 +83,19 @@ function validPhotoBounds(bounds) {
 
 function cropAroundPoint(point) {
   const [left, top, width, height] = point.bounds;
-  const padX = Math.max(5, width * 0.28);
-  const padY = Math.max(5, height * 0.28);
+  const pin = point.shape === 'point';
+  const padX = pin ? Math.max(5, width * 0.28) : width * 0.06;
+  const padY = pin ? Math.max(5, height * 0.28) : height * 0.06;
   const x = Math.max(left - padX, 0);
   const y = Math.max(top - padY, 0);
   return [x, y, Math.min(left + width + padX, 100) - x, Math.min(top + height + padY, 100) - y];
+}
+
+function photoPointClip(point, cropBounds) {
+  if (point.outline) return `polygon(${point.outline.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+  const [left, top, width, height] = point.shape === 'point' ? cropBounds : point.bounds;
+  if (point.shape === 'rectangle') return `inset(${top}% ${100 - left - width}% ${100 - top - height}% ${left}%)`;
+  return `ellipse(${width / 2}% ${height / 2}% at ${left + width / 2}% ${top + height / 2}%)`;
 }
 
 function movePhotoPoint(point, dx, dy) {

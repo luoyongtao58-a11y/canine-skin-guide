@@ -12,9 +12,15 @@ function createPhotoPointStore() {
             && typeof point.name === 'string' && typeof point.hint === 'string'
             && (!point.outline || Array.isArray(point.outline) && point.outline.every(pair => Array.isArray(pair) && pair.length === 2 && pair.every(Number.isFinite))))) {
             points = parsed;
-          } else if (stored === null) {
-            const bounds = JSON.parse(localStorage.getItem('canine-skin-photo-box:v1:' + key));
-            if (validPhotoBounds(bounds)) points = [...original, {name:'原观察框', hint:'', shape:'rectangle', bounds}];
+          }
+          const legacyBox = JSON.parse(localStorage.getItem('canine-skin-photo-box:v1:' + key));
+          if (validPhotoBounds(legacyBox)) {
+            if (stored === null && !original.length) {
+              points = [{name:'原观察框', hint:'', shape:'rectangle', bounds:legacyBox}];
+            } else if (points?.some(point => point.outline || point.shape === 'ellipse')) {
+              points = points.filter(point => !(point.shape === 'rectangle' && point.name === '原观察框'
+                && !point.hint && point.bounds.every((value, i) => value === legacyBox[i])));
+            }
           }
         } catch {
           // The built-in points remain available when local storage cannot be read.
