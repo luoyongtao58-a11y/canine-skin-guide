@@ -46,7 +46,7 @@
         </article>
 <article class="grading" data-page="grading" data-label="部位对照" aria-labelledby="heading-grading">
           <header class="page-head"><p class="section-name">阶段 02 / 06</p><h1 id="heading-grading" tabindex="-1">按部位对比 S0、S1、S2</h1></header>
-          <div class="page-body"><section class="body-compare" aria-label="按部位对比 S0 到 S2" data-photos-src="assets/data/comparison-photos.json?v=091a641bcbeb">
+          <div class="page-body"><section class="body-compare" aria-label="按部位对比 S0 到 S2" data-photos-src="assets/data/comparison-photos.json?v=be5feeaffd54">
       <div class="compare-instruction"><p>看图上编号和图下依据。打开大图，点编号可逐处放大。</p><div class="compare-shortcuts"><button id="show-grade-differences" type="button">看 S1／S2 差异 <span aria-hidden="true">↓</span></button><button id="show-s1-signs" type="button">原 S1 的 5 个症状 <span aria-hidden="true">↓</span></button></div></div>
       <div class="region-tabs" role="tablist" aria-label="选择部位"><button type="button" role="tab" id="tab-side" aria-controls="region-side" aria-selected="true" tabindex="0">躯干</button><button type="button" role="tab" id="tab-belly" aria-controls="region-belly" aria-selected="false" tabindex="-1">腹部</button><button type="button" role="tab" id="tab-head" aria-controls="region-head" aria-selected="false" tabindex="-1">头部</button><button type="button" role="tab" id="tab-ear" aria-controls="region-ear" aria-selected="false" tabindex="-1">耳朵</button></div>
       <section id="region-side" role="tabpanel" aria-labelledby="tab-side">
@@ -67,7 +67,7 @@
                 <textarea id="why-side-s0" aria-label="躯干 S0判级理由" rows="2" placeholder="哪里看起来正常？"></textarea>
               </div>
             </article><article class="compare-slot s1" data-slot="side-s1" data-label="躯干 S1">
-              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>原分组为 S1，边界图待复核</p></header>
+              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>轻微变化，存疑的图请兽医确认</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加躯干 S1图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看躯干 S1图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="躯干 S1对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -82,7 +82,7 @@
                 <textarea id="why-side-s1" aria-label="躯干 S1判级理由" rows="2" placeholder="比 S0 多了什么变化？"></textarea>
               </div>
             </article><article class="compare-slot s2" data-slot="side-s2" data-label="躯干 S2">
-              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>有明确红旗</p></header>
+              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>能看到明显的异常</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加躯干 S2图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看躯干 S2图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="躯干 S2对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -94,10 +94,10 @@
                 </div><button type="button" class="slot-replace" data-pick aria-label="更换躯干 S2图片"></button></div>
                 <div class="slot-evidence" hidden><strong class="slot-cue"></strong><p class="slot-caption"></p></div>
                 <label for="why-side-s2">我的判级理由</label>
-                <textarea id="why-side-s2" aria-label="躯干 S2判级理由" rows="2" placeholder="哪个部位出现了什么红旗？"></textarea>
+                <textarea id="why-side-s2" aria-label="躯干 S2判级理由" rows="2" placeholder="哪一块最明显？看到了什么？"></textarea>
               </div>
             </article></div>
-          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看新出现的轻微变化。</p><p><strong>S1 → S2</strong> 找出具体哪处出现了红旗。</p></div>
+          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看哪里有轻微变化。</p><p><strong>S1 → S2</strong> 看哪一处变化最明显。</p></div>
         </section><section id="region-belly" role="tabpanel" aria-labelledby="tab-belly" hidden>
           <header class="region-heading"><h2>腹部</h2><p>腹侧、腹股沟</p></header>
           <div class="compare-row"><article class="compare-slot s0" data-slot="belly-s0" data-label="腹部 S0">
@@ -116,7 +116,7 @@
                 <textarea id="why-belly-s0" aria-label="腹部 S0判级理由" rows="2" placeholder="哪里看起来正常？"></textarea>
               </div>
             </article><article class="compare-slot s1" data-slot="belly-s1" data-label="腹部 S1">
-              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>原分组为 S1，边界图待复核</p></header>
+              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>轻微变化，存疑的图请兽医确认</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加腹部 S1图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看腹部 S1图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="腹部 S1对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -131,7 +131,7 @@
                 <textarea id="why-belly-s1" aria-label="腹部 S1判级理由" rows="2" placeholder="比 S0 多了什么变化？"></textarea>
               </div>
             </article><article class="compare-slot s2" data-slot="belly-s2" data-label="腹部 S2">
-              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>有明确红旗</p></header>
+              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>能看到明显的异常</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加腹部 S2图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看腹部 S2图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="腹部 S2对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -143,10 +143,10 @@
                 </div><button type="button" class="slot-replace" data-pick aria-label="更换腹部 S2图片"></button></div>
                 <div class="slot-evidence" hidden><strong class="slot-cue"></strong><p class="slot-caption"></p></div>
                 <label for="why-belly-s2">我的判级理由</label>
-                <textarea id="why-belly-s2" aria-label="腹部 S2判级理由" rows="2" placeholder="哪个部位出现了什么红旗？"></textarea>
+                <textarea id="why-belly-s2" aria-label="腹部 S2判级理由" rows="2" placeholder="哪一块最明显？看到了什么？"></textarea>
               </div>
             </article></div>
-          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看新出现的轻微变化。</p><p><strong>S1 → S2</strong> 找出具体哪处出现了红旗。</p></div>
+          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看哪里有轻微变化。</p><p><strong>S1 → S2</strong> 看哪一处变化最明显。</p></div>
         </section><section id="region-head" role="tabpanel" aria-labelledby="tab-head" hidden>
           <header class="region-heading"><h2>头部</h2><p>脸颊、眼周、嘴周</p></header>
           <div class="compare-row"><article class="compare-slot s0" data-slot="head-s0" data-label="头部 S0">
@@ -165,7 +165,7 @@
                 <textarea id="why-head-s0" aria-label="头部 S0判级理由" rows="2" placeholder="哪里看起来正常？"></textarea>
               </div>
             </article><article class="compare-slot s1" data-slot="head-s1" data-label="头部 S1">
-              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>原分组为 S1，边界图待复核</p></header>
+              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>轻微变化，存疑的图请兽医确认</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加头部 S1图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看头部 S1图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="头部 S1对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -180,7 +180,7 @@
                 <textarea id="why-head-s1" aria-label="头部 S1判级理由" rows="2" placeholder="比 S0 多了什么变化？"></textarea>
               </div>
             </article><article class="compare-slot s2" data-slot="head-s2" data-label="头部 S2">
-              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>有明确红旗</p></header>
+              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>能看到明显的异常</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加头部 S2图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看头部 S2图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="头部 S2对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -192,10 +192,10 @@
                 </div><button type="button" class="slot-replace" data-pick aria-label="更换头部 S2图片"></button></div>
                 <div class="slot-evidence" hidden><strong class="slot-cue"></strong><p class="slot-caption"></p></div>
                 <label for="why-head-s2">我的判级理由</label>
-                <textarea id="why-head-s2" aria-label="头部 S2判级理由" rows="2" placeholder="哪个部位出现了什么红旗？"></textarea>
+                <textarea id="why-head-s2" aria-label="头部 S2判级理由" rows="2" placeholder="哪一块最明显？看到了什么？"></textarea>
               </div>
             </article></div>
-          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看新出现的轻微变化。</p><p><strong>S1 → S2</strong> 找出具体哪处出现了红旗。</p></div>
+          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看哪里有轻微变化。</p><p><strong>S1 → S2</strong> 看哪一处变化最明显。</p></div>
         </section><section id="region-ear" role="tabpanel" aria-labelledby="tab-ear" hidden>
           <header class="region-heading"><h2>耳朵</h2><p>耳廓、耳缘</p></header>
           <div class="compare-row"><article class="compare-slot s0" data-slot="ear-s0" data-label="耳朵 S0">
@@ -214,7 +214,7 @@
                 <textarea id="why-ear-s0" aria-label="耳朵 S0判级理由" rows="2" placeholder="哪里看起来正常？"></textarea>
               </div>
             </article><article class="compare-slot s1" data-slot="ear-s1" data-label="耳朵 S1">
-              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>原分组为 S1，边界图待复核</p></header>
+              <header class="slot-head"><h3><span>S1</span> 轻微</h3><p>轻微变化，存疑的图请兽医确认</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加耳朵 S1图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看耳朵 S1图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="耳朵 S1对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -229,7 +229,7 @@
                 <textarea id="why-ear-s1" aria-label="耳朵 S1判级理由" rows="2" placeholder="比 S0 多了什么变化？"></textarea>
               </div>
             </article><article class="compare-slot s2" data-slot="ear-s2" data-label="耳朵 S2">
-              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>有明确红旗</p></header>
+              <header class="slot-head"><h3><span>S2</span> 重症</h3><p>能看到明显的异常</p></header>
               <div class="slot-media">
                 <button class="slot-empty" type="button" data-pick aria-label="添加耳朵 S2图片"><span aria-hidden="true" class="slot-plus">＋</span><span>添加图片</span></button>
                 <button class="slot-view photo-viewport" type="button" aria-label="放大查看耳朵 S2图片" hidden><span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="耳朵 S2对照图" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span></button>
@@ -241,30 +241,29 @@
                 </div><button type="button" class="slot-replace" data-pick aria-label="更换耳朵 S2图片"></button></div>
                 <div class="slot-evidence" hidden><strong class="slot-cue"></strong><p class="slot-caption"></p></div>
                 <label for="why-ear-s2">我的判级理由</label>
-                <textarea id="why-ear-s2" aria-label="耳朵 S2判级理由" rows="2" placeholder="哪个部位出现了什么红旗？"></textarea>
+                <textarea id="why-ear-s2" aria-label="耳朵 S2判级理由" rows="2" placeholder="哪一块最明显？看到了什么？"></textarea>
               </div>
             </article></div>
-          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看新出现的轻微变化。</p><p><strong>S1 → S2</strong> 找出具体哪处出现了红旗。</p></div>
+          <div class="compare-prompts"><p><strong>S0 → S1</strong> 看哪里有轻微变化。</p><p><strong>S1 → S2</strong> 看哪一处变化最明显。</p></div>
         </section>
-      <p class="compare-save">S1 有 14 张。等级沿用原分组，图片用于对照，正式测试标签以兽医确认为准。</p>
+      <p class="compare-save">S1 有 14 张。照片按原来的分组展示，有疑问请兽医确认。</p>
       <p id="compare-save" class="compare-save" role="status"></p>
     </section><section class="grade-differences" aria-labelledby="s1-s2-differences">
-      <header class="grade-diff-heading"><h2 id="s1-s2-differences" tabindex="-1">S1 和 S2 差在哪？</h2><p>先找红旗，再看范围和程度。</p></header>
+      <header class="grade-diff-heading"><h2 id="s1-s2-differences" tabindex="-1">S1 和 S2 差在哪？</h2><p>先看皮肤有没有破、流液或起脓疱，再看变化有多明显。</p></header>
       <div class="grade-diff-overview">
         <div>
-          <h3 id="shared-grade-signs">两级都可能出现，程度不同</h3>
+          <h3 id="shared-grade-signs">都可能出现，看轻重</h3>
           <table class="grade-diff-table" aria-labelledby="shared-grade-signs">
             <thead><tr><th scope="col">看什么</th><th scope="col">S1 轻微</th><th scope="col">S2 重症</th></tr></thead>
             <tbody>
-              <tr><th scope="row">脱毛</th><td>局部或分散的秃斑。最大直径 1–2 cm（10 分）或 2–3 cm（15 分）。</td><td>连续成片、整体毛发稀疏，或秃斑最大直径 <strong>&gt;3 cm</strong>。任一项即红旗。</td></tr>
-              <tr><th scope="row">毛发断裂</th><td>局部小范围断裂，未见红旗。</td><td>大部分毛发干枯、断裂。</td></tr>
-              <tr><th scope="row">皮肤发红</th><td>可伴局部轻微泛红。单独轻微泛红只有 5 分，多为 S0。</td><td>清楚可见的鲜红皮肤，按课件最终判定表处理。</td></tr>
+              <tr><th scope="row">掉毛</th><td>局部毛变薄或掉了一小块，周围还有毛。</td><td>掉毛连成片，或一大片毛明显变稀。</td></tr>
+              <tr><th scope="row">断毛</th><td>只有一小片毛折断。</td><td>大部分毛又干又断。</td></tr>
+              <tr><th scope="row">发红</th><td>有一点泛红，要和其他变化一起看。</td><td>皮肤明显鲜红，即使皮没破也按 S2 看。</td></tr>
             </tbody>
           </table>
-          <p class="grade-diff-note">直径分档见第 9 页。第 14 页的 ≤2 cm 是 S1 典型例子。量直径要有比例尺，无尺先记分布。</p>
         </div>
         <div>
-          <h3>同部位看脱毛分布</h3>
+          <h3>看同部位的两张图</h3>
           <div class="grade-diff-photos"><figure class="example-card">
           <button type="button" class="photo-preview photo-viewport" aria-label="放大看S1脱毛对照图" data-photo="头部 S1 · 眼周局部稀毛" data-photo-key="[&quot;head-s1&quot;,&quot;1158_jpg.rf.b408a15e85e3639ab617c32bcf79e43f.jpg&quot;,&quot;&quot;]" data-caption="看黑毛中围着眼缘的一圈浅色，眼上方和眼下内侧最明显。浅色带内毛覆盖比外侧黑毛薄。" data-ratio="1.0" data-points="[{&quot;name&quot;: &quot;可见眼睛周围的淡灰粉色带&quot;, &quot;hint&quot;: &quot;看黑毛中围着眼缘的一圈浅色，眼上方和眼下内侧最明显。浅色带内毛覆盖比外侧黑毛薄。&quot;, &quot;shape&quot;: &quot;ellipse&quot;, &quot;bounds&quot;: [39, 21, 23, 24]}]">
             <span class="photo-mat" style="--photo-ratio:1.0"><img src="assets/images/comparison/head-s1/01-d0fdb2beb4d4.webp" loading="lazy" alt="S1 对照，眼缘一圈毛较薄" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
@@ -276,21 +275,20 @@
           </button>
           <figcaption><div><strong>眼后到耳前有多处稀毛</strong><span class="grade-chip flag">原分组 S2</span></div></figcaption>
         </figure></div>
-          <p class="grade-diff-note">看薄毛集中在一小圈，还是分散到脸颊和耳前。点图看编号和局部。</p>
+          <p class="grade-diff-note">左图看眼缘，右图看脸颊到耳前。点图看细节。</p>
         </div>
       </div>
-      <h3>S1 的典型表现与 S2 红旗</h3>
+      <h3>各自常见的表现</h3>
       <div class="grade-diff-flags">
-        <div><h4>S1 常见，前提是无红旗</h4><p>皮肤完整，有 10–15 分的表现，例如成块干屑、油腻打结或局部毛发断裂。</p></div>
-        <div><h4>S2 红旗，确认任一项就升级</h4><p>糜烂、渗液、结痂、脓疱、丘疹或裂隙。单个脓疱只要能确认，也按 S2。</p></div>
+        <div><h4>S1 常见</h4><p>皮没破，能看到成块的干皮屑，或局部毛发油腻、打结。</p></div>
+        <div><h4>看到这些按 S2</h4><p>皮肤破了、裂开或流液，或确认有结痂、丘疹、脓疱。确认是脓疱，个头小也算 S2。</p></div>
       </div>
-      <div class="grade-diff-review"><p><strong>小脓疱的图 4 待复核。</strong> 图 4 原分组为 S1，课件第 8 页将明确脓疱列为 S2 红旗。照片看不清时，记「无法评估」并请兽医复核。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="3" aria-label="查看待复核的小脓疱图 4">看原 S1 图 4 <span aria-hidden="true">↗</span></button></div>
-      <p class="grade-diff-note">依据《犬只皮肤状态评估标注培训》（2026.11）第 7–9、14–15 页。</p>
+      <div class="grade-diff-review"><p><strong>小脓疱图待确认。</strong> 这张原来分在 S1，请兽医再看一次。看不清时先记「无法评估」。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="3" aria-label="查看待复核的小脓疱图 4">看原 S1 图 4 <span aria-hidden="true">↗</span></button></div>
     </section><section class="s1-signs" aria-labelledby="s1-signs">
       <h2 id="s1-signs" tabindex="-1">S1 样本里的 5 个观察点</h2>
-      <p>来自你转述的兽医逐图反馈。图 2 同时有丘疹和结痂。</p>
+      <p>按兽医看图时指出的位置整理。图 2 同时有丘疹和结痂。</p>
       <ol><li><strong>丘疹</strong><p>看红圈里的小隆起。同一张图还有结痂。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="4" aria-label="看图 2，丘疹">看图 2 <span aria-hidden="true">↗</span></button></li><li><strong>结痂</strong><p>看红圈内小点表面的附着物。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="4" aria-label="看图 2，结痂">看图 2 <span aria-hidden="true">↗</span></button></li><li><strong>红斑</strong><p>看白毛分开后露出的小片红色。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="0" aria-label="看图 3，红斑">看图 3 <span aria-hidden="true">↗</span></button></li><li><strong>小脓疱</strong><p>看箭头尖端附近的小点。兽医将它解释为丘疹感染加重后出现。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="3" aria-label="看图 4，小脓疱">看图 4 <span aria-hidden="true">↗</span></button></li><li><strong>局部皮屑</strong><p>看拨开的毛根，白色薄屑集中在一小片皮肤。</p><button type="button" data-sign-slot="side-s1" data-sign-index="0" aria-label="看图 5，局部皮屑">看图 5 <span aria-hidden="true">↗</span></button></li></ol>
-      <p class="s1-boundary"><strong>判级边界待确认</strong> 课件第 8、14–15 页将丘疹、结痂、脓疱列为 S2 红旗。上面记录的是本次示例，正式判级请兽医确认何时可判 S1。</p>
+      <p class="s1-boundary">这组照片原来分在 S1。图 2 和图 4 请兽医再确认等级。</p>
     </section><details class="rule-detail reference-examples"><summary>看兽医课件图例（第 7–8 页）</summary>
       <div class="rule-content"><div class="section-label"><p>课件标签照录，点击图片可放大。</p></div>
       <div class="example-grid"><figure class="example-card">
@@ -317,12 +315,10 @@
       </div>
     </details>
     <details class="rule-detail"><summary>看完整规则和容易判错的地方</summary><div class="rule-content">
-      <p>先查照片质量，再看肤色、皮损、秃斑和毛发。看不清就标「无法评估」。</p>
-      <dl class="grade-rules"><div><dt>S2 重症</dt><dd>按最终判定表，鲜红或任一明确红旗。</dd></div><div><dt>S1 轻微</dt><dd>皮肤完整、无红旗，有 10–15 分变化。</dd></div><div><dt>S0 正常</dt><dd>基本正常，可有单项 5 分及以下轻微表现。</dd></div></dl>
-      <p><strong>S2 红旗</strong>包括糜烂、渗液、结痂、脓疱、丘疹、裂隙、成片脱毛、整体毛发明显稀疏，或大部分毛发干枯断裂。秃斑最大直径大于 3 cm 也按红旗处理，测量用带尺子的照片。</p>
-      <p><strong>S1 常见例子</strong>有成块干燥皮屑、局部小块脱毛或小范围毛发断裂。气味按「无法评估」单独记录。</p>
-      <p><strong>第一版算法</strong>先测补拍提醒、明显破损或渗液的位置、成片脱毛的范围。鲜红、小丘疹和薄结痂等边界先请兽医确认，记入<a href="#questions">问题清单</a>。</p>
-      <p class="source-note">依据《犬只皮肤状态评估标注培训》（2026.11）第 5、7–9、14–15 页。</p>
+      <p>先确认照片拍清楚了，再看肤色、皮肤和毛发。看不清就记「无法评估」。</p>
+      <dl class="grade-rules"><div><dt>S2 重症</dt><dd>例如明显鲜红、破皮流液、确认有脓疱，或成片掉毛。</dd></div><div><dt>S1 轻微</dt><dd>皮没破，变化较轻，例如成块干皮屑或小块掉毛。</dd></div><div><dt>S0 正常</dt><dd>皮肤和毛发看起来基本正常。</dd></div></dl>
+      <p>气味单独记「无法评估」。拿不准的照片放进<a href="#questions">问题清单</a>，请兽医再看。</p>
+      <p class="source-note">参考《犬只皮肤状态评估标注培训》。</p>
     </div></details>
     <dialog id="photo-dialog" aria-labelledby="photo-title">
       <div class="photo-dialog-head"><h2 id="photo-title"></h2><div class="photo-dialog-actions"><button type="button" id="toggle-photo-marks" hidden>看原图</button><button type="button" id="edit-photo-points">编辑观察点</button><button type="button" id="close-photo">关闭</button></div></div>
