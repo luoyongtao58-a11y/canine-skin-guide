@@ -1,0 +1,936 @@
+{
+  "side-s0": [
+    {
+      "src": "assets/images/comparison/side-s0/01-76ce3eb5460d.webp",
+      "name": "stream (4).jpg",
+      "hint": "框内是侧胸和腰背，毛发覆盖均匀，没看到成片露皮。",
+      "title": "体侧毛发连续",
+      "box": [
+        32,
+        14,
+        58,
+        52
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s0/02-c414e648b4e1.webp",
+      "name": "d006_1130_11.jpg",
+      "hint": "看框内深色背毛，覆盖连续，没有明显露皮的断带。",
+      "title": "背线覆盖完整",
+      "box": [
+        39,
+        26,
+        49,
+        39
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s0/03-a139925c542d.webp",
+      "name": "stream (1).jpg",
+      "hint": "框内深色体侧被毛连续，和旁边浅色毛的交界也有毛覆盖。",
+      "title": "背线到体侧",
+      "box": [
+        8,
+        21,
+        52,
+        40
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s0/04-b5b9d5e92de7.webp",
+      "name": "stream (2).jpg",
+      "hint": "框内白色卷毛覆盖连续，没看到成片空缺。",
+      "title": "侧胸有完整被毛",
+      "box": [
+        26,
+        25,
+        51,
+        47
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s0/05-0f0b7b6fa4f3.webp",
+      "name": "stream (3).jpg",
+      "hint": "框内白色被毛从背线延伸到体侧，没见明显露皮。",
+      "title": "背部和体侧",
+      "box": [
+        17,
+        25,
+        59,
+        51
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s0/06-6842e8a1e6a1.webp",
+      "name": "stream (5).jpg",
+      "hint": "看框内黑色被毛，光泽深浅有变化，毛发覆盖仍连续。",
+      "title": "黑色体侧",
+      "box": [
+        10,
+        12,
+        64,
+        53
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s0/07-71b242b44cc9.webp",
+      "name": "stream (6).jpg",
+      "hint": "看框内腰背和侧腹，可见成片白色被毛覆盖。",
+      "title": "腰背被毛连续",
+      "box": [
+        6,
+        46,
+        56,
+        35
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/side-s0/08-a499080b5fc7.webp",
+      "name": "stream (7).jpg",
+      "hint": "框内白色被毛从背部延伸到体侧，看不到成片裸露。",
+      "title": "体侧被毛连续",
+      "box": [
+        32,
+        40,
+        49,
+        40
+      ],
+      "ratio": 1.0
+    }
+  ],
+  "side-s2": [
+    {
+      "src": "assets/images/comparison/side-s2/01-2f230323be8b.webp",
+      "name": "博朗旺20261106-004 (3).jpg",
+      "hint": "看框内腰背和侧腹，毛发明显变稀，露出不规则深浅皮肤。",
+      "title": "多处稀毛露皮",
+      "box": [
+        16,
+        35,
+        67,
+        42
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s2/02-0e85046a2d82.webp",
+      "name": "博朗旺20261106-003 (2).jpg",
+      "hint": "看框内胸腹侧的浅色区域。全身照看不清皮损，需同部位近照复核。",
+      "title": "侧腹疑似稀毛",
+      "box": [
+        54,
+        26,
+        33,
+        34
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s2/03-30f4c195cfb2.webp",
+      "name": "博朗旺20261106-003 (3).jpg",
+      "hint": "看框内腰背到侧腹，毛发偏薄、色泽不均。用近照复核露皮范围。",
+      "title": "体侧毛量不均",
+      "box": [
+        18,
+        29,
+        42,
+        45
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s2/04-d67572241c58.webp",
+      "name": "博朗旺20261106-004 (2).jpg",
+      "hint": "框内从颈背到体侧可见不规则稀毛、露皮区域。",
+      "title": "颈背和体侧稀毛",
+      "box": [
+        30,
+        31,
+        58,
+        41
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s2/05-c2155b75ff48.webp",
+      "name": "博朗旺20261106-005 (2).jpg",
+      "hint": "框内躯干有大片深浅不均、毛发覆盖稀薄的区域。",
+      "title": "体侧可见片状露皮",
+      "box": [
+        15,
+        33,
+        54,
+        46
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/side-s2/06-5901299b405f.webp",
+      "name": "博朗旺20261106-005 (3).jpg",
+      "hint": "看框内腰侧到后躯，毛量看起来不均匀。深色全身照需近照确认。",
+      "title": "腰侧毛量偏少",
+      "box": [
+        49,
+        34,
+        39,
+        34
+      ],
+      "ratio": 1.333333
+    }
+  ],
+  "belly-s0": [
+    {
+      "src": "assets/images/comparison/belly-s0/01-c749c6fb0b13.webp",
+      "name": "stream (5).jpg",
+      "hint": "看拨开毛后露出的腹部，皮面连续，没看到明显红斑或破损。",
+      "title": "腹部浅色皮肤",
+      "box": [
+        24,
+        21,
+        55,
+        50
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s0/02-f2c29b7d7b83.webp",
+      "name": "stream.jpg",
+      "hint": "看框内拨开的毛发下方，露出的浅粉皮肤外观完整。",
+      "title": "拨毛处浅粉",
+      "box": [
+        40,
+        28,
+        43,
+        56
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s0/03-4b17bab82ae7.webp",
+      "name": "stream (1).jpg",
+      "hint": "看框内白色卷毛分开的地方。可见部分颜色浅，毛盖住的区域需拨开再看。",
+      "title": "卷毛下的可见皮肤",
+      "box": [
+        33,
+        24,
+        49,
+        56
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s0/04-3d85d26e9e0a.webp",
+      "name": "stream (2).jpg",
+      "hint": "框内白毛之间露出淡粉色皮肤，照片里未见明显破损。",
+      "title": "轻微粉色可作对照",
+      "box": [
+        20,
+        28,
+        58,
+        54
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s0/05-2841f543392f.webp",
+      "name": "stream (6).jpg",
+      "hint": "看框内裸露的浅色腹部，可见皮面连续，没有明显大片鲜红。",
+      "title": "腹部皮面连续",
+      "box": [
+        26,
+        19,
+        55,
+        61
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s0/06-048eb605bdb2.webp",
+      "name": "stream (7).jpg",
+      "hint": "框内是拨开白毛后露出的皮肤，整体偏浅粉，未见明显湿润破损。",
+      "title": "腹侧浅粉",
+      "box": [
+        29,
+        27,
+        48,
+        55
+      ],
+      "ratio": 1.0
+    }
+  ],
+  "belly-s2": [
+    {
+      "src": "assets/images/comparison/belly-s2/01-ededc1c21cee.webp",
+      "name": "博朗旺20261115-002 (8).jpg",
+      "hint": "看框内腹侧不均匀的粉红至红色区域，范围比单个小红点广。",
+      "title": "腹部较大范围泛红",
+      "box": [
+        16,
+        30,
+        60,
+        43
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/belly-s2/02-d4694af25639.webp",
+      "name": "博朗旺20261106-001 (8).jpg",
+      "hint": "看框内黑色被毛边缘，有大片浅色露皮和斑驳区域。",
+      "title": "侧腹大片露皮",
+      "box": [
+        22,
+        21,
+        48,
+        48
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/belly-s2/03-18a074c0bf1b.webp",
+      "name": "博朗旺20261106-002 (10).jpg",
+      "hint": "框内为腹部中段，可见分散的粉红斑点和片状颜色变化。",
+      "title": "腹部泛红范围较广",
+      "box": [
+        22,
+        27,
+        55,
+        47
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/belly-s2/04-d8678863e1bd.webp",
+      "name": "博朗旺20261106-005 (6).jpg",
+      "hint": "框内可见较长一段露皮，颜色深浅不均，和邻近被毛有明显对比。",
+      "title": "腹部广泛稀毛",
+      "box": [
+        14,
+        24,
+        70,
+        43
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/belly-s2/05-0caac675a16b.webp",
+      "name": "博朗旺20261125-001 (8).jpg",
+      "hint": "看框内腿根邻近躯干的浅色带。边缘毛量较少，建议近照确认皮面。",
+      "title": "腹股沟条状露皮",
+      "box": [
+        36,
+        21,
+        32,
+        37
+      ],
+      "ratio": 0.75
+    },
+    {
+      "src": "assets/images/comparison/belly-s2/06-6c3badc2e89c.webp",
+      "name": "博朗旺20261125-005 (10).jpg",
+      "hint": "框内从腹侧延到腿根，可见大片皮肤，颜色深浅不均。",
+      "title": "腹侧毛量明显变薄",
+      "box": [
+        31,
+        34,
+        45,
+        53
+      ],
+      "ratio": 0.75
+    },
+    {
+      "src": "assets/images/comparison/belly-s2/07-6899871711d0.webp",
+      "name": "博朗旺20261129-002 (8).jpg",
+      "hint": "看框内腹侧到后肢内侧，局部露皮泛粉；用近照确认有无皮损红旗。",
+      "title": "腹侧颜色和毛量变化",
+      "box": [
+        49,
+        45,
+        42,
+        44
+      ],
+      "ratio": 0.75
+    }
+  ],
+  "head-s0": [
+    {
+      "src": "assets/images/comparison/head-s0/01-519758d2a904.webp",
+      "name": "stream (3).jpg",
+      "hint": "框内眼外侧到脸颊的被毛连续，没看到明显的露皮缺口。",
+      "title": "眼周和脸颊",
+      "box": [
+        41,
+        22,
+        50,
+        46
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s0/02-9daddfd3d3ab.webp",
+      "name": "stream.jpg",
+      "hint": "看框内下颌与颈侧的浅色被毛，覆盖连续。",
+      "title": "下颌至颈侧",
+      "box": [
+        22,
+        39,
+        51,
+        48
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s0/03-f83c25c722ae.webp",
+      "name": "stream (1).jpg",
+      "hint": "框内从眼下到口角处可见连续毛发，未见成片露皮。",
+      "title": "脸颊和嘴周",
+      "box": [
+        36,
+        45,
+        45,
+        43
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s0/04-9f7c1704dbee.webp",
+      "name": "stream (2).jpg",
+      "hint": "看框内侧脸，浅深毛色之间没有明显的缺毛断带。",
+      "title": "眼外侧到脸颊",
+      "box": [
+        42,
+        31,
+        52,
+        49
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s0/05-6755d5f0cbc7.webp",
+      "name": "stream (4).jpg",
+      "hint": "框内仍可见连续白毛，眼角有色泽差异，没见大片脱毛。",
+      "title": "眼下和嘴周",
+      "box": [
+        26,
+        32,
+        56,
+        53
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s0/06-307f2bd323c4.webp",
+      "name": "stream (5).jpg",
+      "hint": "看眼周和脸颊，框内被毛覆盖连续，靠鼻处颜色略深。",
+      "title": "白色眼周被毛",
+      "box": [
+        24,
+        25,
+        52,
+        57
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s0/07-87a407c7e2c6.webp",
+      "name": "stream (8).jpg",
+      "hint": "看框内侧面眼下及吻部，被毛覆盖连续。",
+      "title": "眼下到吻侧",
+      "box": [
+        36,
+        23,
+        44,
+        42
+      ],
+      "ratio": 1.0
+    }
+  ],
+  "head-s2": [
+    {
+      "src": "assets/images/comparison/head-s2/01-964762bba8b6.webp",
+      "name": "博朗旺20261106-005 (5).jpg",
+      "hint": "看眼周到脸颊，框内可见不规则浅色露皮和深色残留被毛。",
+      "title": "脸颊多处稀毛",
+      "box": [
+        14,
+        12,
+        48,
+        47
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/02-de79dc42940f.webp",
+      "name": "博朗旺20261106-002 (5).jpg",
+      "hint": "看框内耳根至眼后，局部较稀并泛粉，近照核对皮面。",
+      "title": "头侧毛量不均",
+      "box": [
+        24,
+        12,
+        40,
+        53
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/03-8767ae18172a.webp",
+      "name": "博朗旺20261106-002 (6).jpg",
+      "hint": "框内眼后到耳前可见浅色毛量变薄区域，需近照核对皮肤表面。",
+      "title": "眼周及脸侧稀毛",
+      "box": [
+        30,
+        26,
+        47,
+        52
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/04-744ca01c5ee6.webp",
+      "name": "博朗旺20261106-003 (5).jpg",
+      "hint": "看框内鼻旁和口周褶皱，表面粗糙、毛量不均。近照复核红旗。",
+      "title": "吻部褶皱和皮面",
+      "box": [
+        45,
+        15,
+        39,
+        57
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/05-af743fa43e5e.webp",
+      "name": "博朗旺20261106-003 (6).jpg",
+      "hint": "框内眼下到颊侧有较明显的深色皮面及毛量差异。",
+      "title": "眼下和脸侧",
+      "box": [
+        36,
+        19,
+        43,
+        55
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/06-55c46fabdb10.webp",
+      "name": "博朗旺20261106-004 (5).jpg",
+      "hint": "框内口鼻侧可见泛红皮面，和相邻较暗区有明显颜色差。",
+      "title": "口鼻周围露皮泛红",
+      "box": [
+        72,
+        30,
+        23,
+        40
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/07-e5b8bfebbc33.webp",
+      "name": "博朗旺20261106-004 (6).jpg",
+      "hint": "看框内眼下至口角，大片皮面比周围被毛更显露。",
+      "title": "脸侧大片毛量不均",
+      "box": [
+        34,
+        23,
+        46,
+        53
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/head-s2/08-8b09931f6961.webp",
+      "name": "博朗旺20261106-005 (7).jpg",
+      "hint": "框内可见深色褶皱和不规则浅色区。受手和项圈遮挡，需补近照确认。",
+      "title": "头顶被毛不均",
+      "box": [
+        27,
+        45,
+        40,
+        35
+      ],
+      "ratio": 1.333333
+    }
+  ],
+  "ear-s0": [
+    {
+      "src": "assets/images/comparison/ear-s0/01-d4b7435022ad.webp",
+      "name": "stream (4).jpg",
+      "hint": "看框内翻开的耳廓，皮面偏浅粉，未见明显片状鲜红。",
+      "title": "耳廓内侧浅粉",
+      "box": [
+        34,
+        16,
+        48,
+        47
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/02-791a338394c9.webp",
+      "name": "stream.jpg",
+      "hint": "框内耳缘和耳口附近颜色偏淡，未见明显破损。",
+      "title": "耳口周围浅粉",
+      "box": [
+        30,
+        24,
+        50,
+        46
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/03-826712b1c5f3.webp",
+      "name": "stream (1).jpg",
+      "hint": "看框内耳口与周围浅色皮面，颜色淡，表面连续。",
+      "title": "耳口周边浅色",
+      "box": [
+        34,
+        26,
+        43,
+        50
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/04-675e235c3506.webp",
+      "name": "stream (2).jpg",
+      "hint": "看框内耳口两侧的淡粉色褶皱，未见明显湿润破损。",
+      "title": "耳廓内面",
+      "box": [
+        34,
+        23,
+        47,
+        50
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/05-92b30ee077b3.webp",
+      "name": "stream (3).jpg",
+      "hint": "框内肉粉色皮面可见，重点看外侧褶皱有无红色或破损。",
+      "title": "翻开的耳廓",
+      "box": [
+        36,
+        24,
+        46,
+        51
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/06-2faeafb80ead.webp",
+      "name": "stream (5).jpg",
+      "hint": "看框内耳口周边皮面，外侧偏浅粉；耳道深处看不到。",
+      "title": "耳口与周边皮面",
+      "box": [
+        36,
+        29,
+        42,
+        53
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/07-30d1e2c94dbe.webp",
+      "name": "stream (6).jpg",
+      "hint": "看框内耳口褶皱和被毛，未见明显鲜红区域；图中仅能观察外耳。",
+      "title": "深色耳口周边",
+      "box": [
+        30,
+        22,
+        45,
+        46
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/ear-s0/08-f6e505d5d97a.webp",
+      "name": "stream (7).jpg",
+      "hint": "框内是耳缘和耳口周围，外侧颜色较淡，深处不可见。",
+      "title": "外耳可见区",
+      "box": [
+        16,
+        23,
+        43,
+        46
+      ],
+      "ratio": 1.0
+    }
+  ],
+  "ear-s2": [
+    {
+      "src": "assets/images/comparison/ear-s2/01-5e932732c373.webp",
+      "name": "博朗旺20261129-006 (4).jpg",
+      "hint": "框内耳廓内面和耳口周围比周边明显偏红，伴毛量变薄。",
+      "title": "耳廓和耳口明显偏红",
+      "box": [
+        28,
+        23,
+        46,
+        51
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/ear-s2/02-223ba8ebce40.webp",
+      "name": "博朗旺20261125-001 (4).jpg",
+      "hint": "看框内耳口下方，皮面有浅色附着和不规则区域，性质请兽医复核。",
+      "title": "耳根有附着物",
+      "box": [
+        26,
+        19,
+        44,
+        53
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/ear-s2/03-9451230f7244.webp",
+      "name": "博朗旺20261128-001 (4).jpg",
+      "hint": "框内耳口周边可见不规则浅色附着和稀薄毛发。",
+      "title": "耳口褶皱粗糙",
+      "box": [
+        33,
+        35,
+        51,
+        46
+      ],
+      "ratio": 0.75
+    },
+    {
+      "src": "assets/images/comparison/ear-s2/04-ccd3bc9b63d5.webp",
+      "name": "博朗旺20261129-005 (4).jpg",
+      "hint": "看框内耳根到头侧，有较大浅色稀毛区；耳口附近局部泛红。",
+      "title": "耳根与头侧露皮",
+      "box": [
+        19,
+        13,
+        56,
+        52
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/ear-s2/05-e47d3970ebde.webp",
+      "name": "博朗旺20261129-005 (7).jpg",
+      "hint": "看框内耳口和耳根，浅色皮面不均匀；局部细节建议用近照复核。",
+      "title": "耳口附近皮面变化",
+      "box": [
+        25,
+        24,
+        41,
+        46
+      ],
+      "ratio": 1.333333
+    },
+    {
+      "src": "assets/images/comparison/ear-s2/06-e5b2c9d7a619.webp",
+      "name": "博朗旺20261129-006 (7).jpg",
+      "hint": "框内耳口周边和耳廓相邻区域偏红，皮肤颜色不均匀。",
+      "title": "耳廓内侧明显偏红",
+      "box": [
+        21,
+        13,
+        42,
+        46
+      ],
+      "ratio": 1.333333
+    }
+  ],
+  "side-s1": [
+    {
+      "src": "assets/images/comparison/side-s1/01-a6e54205835d.webp",
+      "name": "img_v3_02180_63e3d61f-fcf2-4cfd-a422-1d1ba1f8c55g.jpg",
+      "hint": "看两指拨开的毛根，粉色皮肤上有集中分布的白色薄屑。",
+      "title": "局部皮屑 · 图 5",
+      "box": [
+        24,
+        34,
+        43,
+        37
+      ],
+      "ratio": 1.500938
+    },
+    {
+      "src": "assets/images/comparison/side-s1/02-2b07f95e6e90.webp",
+      "name": "Hypersensitivity2_png_jpg.rf.d6b2f1ef7b444855ef54b6c14b2d531f.jpg",
+      "hint": "框内可见少量深浅不一的点，毛发仍有覆盖。近照确认是否有凸起或结痂。",
+      "title": "浅色毛间的暗点",
+      "box": [
+        34,
+        28,
+        49,
+        49
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/side-s1/03-e96106f5ca81.webp",
+      "name": "img_v3_02180_ee08c392-8634-434b-b0d4-2de6f792177g.png",
+      "hint": "框内深色毛面上有散在白点，关注白屑是否集中成片。",
+      "title": "毛根散在白屑",
+      "box": [
+        36,
+        16,
+        39,
+        40
+      ],
+      "ratio": 1.471631
+    },
+    {
+      "src": "assets/images/comparison/side-s1/04-4fd1238525f6.webp",
+      "name": "vf-252-article-2-figure-5.png",
+      "hint": "看框内白毛分开的地方，可见小片粉红，颜色和范围用近照复核。",
+      "title": "局部浅粉色",
+      "box": [
+        18,
+        41,
+        31,
+        35
+      ],
+      "ratio": 1.504788
+    }
+  ],
+  "belly-s1": [
+    {
+      "src": "assets/images/comparison/belly-s1/01-a7babad3ee56.webp",
+      "name": "img_v3_02180_b2d4f46b-17b4-42b8-933d-4a97dc79e75g.jpg",
+      "hint": "看拨开白毛后的中央，皮肤有一小片红色，观察红斑的范围和强度。",
+      "title": "红斑 · 图 3",
+      "box": [
+        29,
+        34,
+        31,
+        47
+      ],
+      "ratio": 1.295337
+    },
+    {
+      "src": "assets/images/comparison/belly-s1/02-5c1b3e6f9287.webp",
+      "name": "hotspot-43-_jpg.rf.a0f0f2ca4384a5b9c371e6ccf3bbe815.jpg",
+      "hint": "看白毛缝中露出的一条偏红皮肤，图中看不清是否破损，需近照核对。",
+      "title": "局部条状泛红",
+      "box": [
+        42,
+        23,
+        37,
+        49
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s1/03-7a33d66882bc.webp",
+      "name": "IMG_5313_jpeg_jpg.rf.db91680448504031a3d14897b3021311.jpg",
+      "hint": "框内可见较宽的粉红和褐色点状区域。仅记录可见变化，请兽医确认等级。",
+      "title": "腹侧泛粉并有色点",
+      "box": [
+        18,
+        21,
+        62,
+        63
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/belly-s1/04-3be59be05077.webp",
+      "name": "img_v3_02180_61e6e203-6716-4422-af42-d7c17d73f7fg.jpg",
+      "hint": "看箭头尖端附近的小点。兽医反馈为小脓疱，解释与丘疹感染加重有关。",
+      "title": "小脓疱 · 图 4",
+      "box": [
+        33,
+        56,
+        14,
+        12
+      ],
+      "ratio": 0.75
+    },
+    {
+      "src": "assets/images/comparison/belly-s1/05-1b2e8476f5de.webp",
+      "name": "img_v3_02180_29751588-f6e9-4bf8-819a-dc14d48ec7bg.jpg",
+      "hint": "看红圈里的粉红小点及表面附着物，按本次兽医反馈记录丘疹和结痂。",
+      "title": "丘疹＋结痂 · 图 2",
+      "box": [
+        34,
+        52,
+        49,
+        33
+      ],
+      "ratio": 1.166181
+    },
+    {
+      "src": "assets/images/comparison/belly-s1/06-e1654d52b864.webp",
+      "name": "R5_png_jpg.rf.1f1fb4c8e2f25982a7ae2915d6024109.jpg",
+      "hint": "框内有深色片和邻近粉红皮肤。深色区的性质与等级需近照复核。",
+      "title": "腹部色泽不均",
+      "box": [
+        11,
+        29,
+        75,
+        48
+      ],
+      "ratio": 1.0
+    }
+  ],
+  "head-s1": [
+    {
+      "src": "assets/images/comparison/head-s1/01-d0fdb2beb4d4.webp",
+      "name": "1158_jpg.rf.b408a15e85e3639ab617c32bcf79e43f.jpg",
+      "hint": "看框内上眼缘和外侧，一小圈毛量较少，能看到皮肤。",
+      "title": "眼周局部稀毛",
+      "box": [
+        38,
+        22,
+        33,
+        27
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s1/02-3ffec864f4e5.webp",
+      "name": "1048_jpg.rf.099da1b7bc36b9279e0e6679f0931be2.jpg",
+      "hint": "看框内双眼至鼻口周围，局部颜色和毛量有差别。全脸照需近拍确认。",
+      "title": "眼鼻周围局部变化",
+      "box": [
+        24,
+        27,
+        51,
+        46
+      ],
+      "ratio": 1.0
+    },
+    {
+      "src": "assets/images/comparison/head-s1/03-e6ecf71c69f7.webp",
+      "name": "{EAA0B6B4-524E-4EE2-8492-738F270A8970}.png",
+      "hint": "看框内局部浅色小点，周边仍有毛覆盖。是否凸起或结痂需近照。",
+      "title": "脸侧局部浅色点",
+      "box": [
+        23,
+        40,
+        28,
+        24
+      ],
+      "ratio": 1.327411
+    }
+  ],
+  "ear-s1": [
+    {
+      "src": "assets/images/comparison/ear-s1/01-4a15293f97ed.webp",
+      "name": "primary-ear-margin-seborrhea-dog-heinrich-sized.jpg",
+      "hint": "看耳廓下缘框内，可见少量浅色碎屑样附着。",
+      "title": "耳缘浅色碎屑",
+      "box": [
+        3,
+        49,
+        81,
+        46
+      ],
+      "ratio": 1.233129
+    }
+  ]
+}
