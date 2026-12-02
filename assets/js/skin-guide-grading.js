@@ -11,6 +11,7 @@
   const pointLayer = fullViewport.querySelector('.photo-evidence-layer');
   const pointPanel = document.querySelector('#photo-points');
   const pointList = document.querySelector('#photo-point-list');
+  const pointFocus = document.querySelector('#photo-point-focus');
   const pointCaption = document.querySelector('#photo-point-caption');
   const sourceCaption = document.querySelector('#photo-caption');
   const cropTitle = document.querySelector('#photo-crop-title');
@@ -124,8 +125,12 @@
     const point = !editing && !showingOverview ? points[activePoint] : undefined;
     pointLayer.hidden = !point;
     pointPanel.hidden = editing || !points.length;
+    pointFocus.hidden = !point;
     pointCaption.hidden = !point;
-    if (point) pointCaption.textContent = point.hint;
+    if (point) {
+      pointFocus.textContent = point.name;
+      pointCaption.textContent = point.hint;
+    }
     sourceCaption.hidden = Boolean(point);
 
     for (const element of [...pointLayer.querySelectorAll('[data-point-index]'), ...pointList.children]) {
@@ -170,7 +175,11 @@
       const number = document.createElement('span');
       number.className = 'photo-point-number';
       number.textContent = index + 1;
-      button.append(number, point.name);
+      const name = document.createElement('span');
+      name.className = 'photo-point-name';
+      name.textContent = point.name;
+      button.title = point.name;
+      button.append(number, name);
       pointList.append(button);
     });
     renderDialogBox(box);
