@@ -2024,6 +2024,27 @@
         }
       ],
       "ratio": 0.75
+    },
+    {
+      "src": "assets/images/comparison/belly-s1/04-3be59be05077.webp",
+      "name": "img_v3_02180_61e6e203-6716-4422-af42-d7c17d73f7fg.jpg",
+      "hint": "小脓疱已确认，按 S2 记录。看红箭头尖端、毛缝里的小点。",
+      "title": "小脓疱 · 图 4",
+      "points": [
+        {
+          "name": "腹侧毛缝内、原图红箭头尖端",
+          "hint": "看红箭头尖端、毛缝里的小脓疱。这张图已确认，按 S2 记录。",
+          "shape": "ellipse",
+          "bounds": [
+            34,
+            58,
+            12,
+            11
+          ]
+        }
+      ],
+      "ratio": 0.75,
+      "originalSlot": "belly-s1"
     }
   ],
   "head-s0": [
@@ -4020,26 +4041,6 @@
         }
       ],
       "ratio": 1.0
-    },
-    {
-      "src": "assets/images/comparison/belly-s1/04-3be59be05077.webp",
-      "name": "img_v3_02180_61e6e203-6716-4422-af42-d7c17d73f7fg.jpg",
-      "hint": "看红箭头尖端的小点。兽医在这张图里指出了小脓疱。照片原来分在 S1，等级请兽医再确认。",
-      "title": "小脓疱 · 图 4",
-      "points": [
-        {
-          "name": "腹侧毛缝内、原图红箭头尖端",
-          "hint": "看红箭头尖端的小点。兽医在这张图里指出了小脓疱。照片原来分在 S1，等级请兽医再确认。",
-          "shape": "ellipse",
-          "bounds": [
-            34,
-            58,
-            12,
-            11
-          ]
-        }
-      ],
-      "ratio": 0.75
     },
     {
       "src": "assets/images/comparison/belly-s1/05-1b2e8476f5de.webp",

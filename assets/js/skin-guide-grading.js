@@ -82,7 +82,7 @@
   }
 
   function photoKey(id, photo) {
-    return JSON.stringify([id, photo.name, photo.fileVersion || '']);
+    return JSON.stringify([photo.originalSlot || id, photo.name, photo.fileVersion || '']);
   }
 
   function renderPhoto(viewport, photo) {
