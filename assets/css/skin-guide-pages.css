@@ -224,16 +224,14 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 .grade-diff-table thead th:nth-child(3) { width: 39%; color: #843e47; background: #f8ecee; }
 .grade-diff-note { margin-top: 7px; line-height: 1.55; }
 .grade-diff-photos, .grade-diff-flags { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#grade-diff-tabs { margin-bottom: 8px; }
 .grade-diff-photos .photo-preview { aspect-ratio: 1; }
 .grade-diff-flags > div { padding: 9px 11px; border-radius: 6px; color: var(--amber); background: var(--amber-field); font-size: 14px; }
 .grade-diff-flags > div + div { color: #713544; background: #f8ecee; }
 .grade-diff-flags h4 { margin: 0 0 3px; font-size: 15px; }
 .grade-diff-review { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; margin-top: 10px; padding: 6px 10px; border-inline-start: 3px solid var(--control); background: var(--pale); font-size: 14px; }
 .grade-diff-review p { flex: 1 1 25ch; }
-.s1-signs { margin-top: 22px; padding: 19px clamp(12px, 2vw, 22px); border: 1px solid var(--line); border-radius: 9px; background: var(--pale); }
-.s1-signs h2 { color: var(--accent-ink); font-size: 21px; line-height: 1.35; }
-.s1-signs h2:focus { outline: 2px solid var(--accent); outline-offset: 5px; }
-.s1-signs > p { margin-top: 7px; color: var(--quiet); font-size: 14px; }
+.s1-signs-content > p { color: var(--quiet); font-size: 14px; }
 .page-body .s1-signs ol { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
 .page-body .s1-signs li { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 5px 12px; min-height: 48px; margin: 0; border-bottom: 1px solid var(--line); }
 .s1-signs li strong { color: var(--accent-ink); font-size: 15px; }

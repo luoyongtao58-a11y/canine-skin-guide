@@ -1,7 +1,6 @@
 (async () => {
   const compare = document.querySelector('.body-compare');
   const status = document.querySelector('#compare-save');
-  const tabs = [...compare.querySelectorAll('[role=tab]')];
   const slots = new Map([...compare.querySelectorAll('[data-slot]')].map(slot => [slot.dataset.slot, slot]));
   const dialog = document.querySelector('#photo-dialog');
   const fullPhoto = document.querySelector('#photo-full');
@@ -32,34 +31,38 @@
   let marksVisible = true;
   let shownPoints = [];
 
-  function selectRegion(target, moveFocus = false) {
-    for (const tab of tabs) {
-      const active = tab === target;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  function bindRegionTabs(tabList) {
+    if (!tabList) return;
+    const tabs = [...tabList.querySelectorAll('[role=tab]')];
+    function selectRegion(target, moveFocus = false) {
+      for (const tab of tabs) {
+        const active = tab === target;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      }
+      if (moveFocus) target.focus();
     }
-    if (moveFocus) target.focus();
+    tabList.addEventListener('click', event => {
+      const tab = event.target.closest('[role=tab]');
+      if (tab) selectRegion(tab);
+    });
+    tabList.addEventListener('keydown', event => {
+      const index = tabs.indexOf(event.target);
+      if (index < 0) return;
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      selectRegion(tabs[target], true);
+    });
   }
-
-  const tabList = compare.querySelector('[role=tablist]');
-  tabList.addEventListener('click', event => {
-    const tab = event.target.closest('[role=tab]');
-    if (tab) selectRegion(tab);
-  });
-  tabList.addEventListener('keydown', event => {
-    const index = tabs.indexOf(event.target);
-    if (index < 0) return;
-    const target = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1,
-    }[event.key];
-    if (target === undefined) return;
-    event.preventDefault();
-    selectRegion(tabs[target], true);
-  });
+  bindRegionTabs(compare.querySelector('[role=tablist]'));
+  bindRegionTabs(document.querySelector('#grade-diff-tabs'));
 
   const embeddedPhotos = document.querySelector('#comparison-photos');
   let supplied;
@@ -209,21 +212,29 @@
   pointLayer.addEventListener('click', selectPoint);
 
   for (const preview of previews) {
+    const {compareSlot, compareIndex} = preview.dataset;
+    const sample = compareSlot ? supplied[compareSlot][Number(compareIndex)] : null;
+    if (sample) {
+      preview.dataset.photoKey = photoKey(compareSlot, sample);
+      renderPhoto(preview, sample);
+    }
     const key = preview.dataset.photoKey;
-    const points = JSON.parse(preview.dataset.points);
+    const points = sample ? sample.points ?? [] : JSON.parse(preview.dataset.points);
     drawPhotoPoints(preview, pointStore.get(key, points));
     preview.addEventListener('click', () => {
       const image = preview.querySelector('img');
-      const photo = {
+      const photo = sample ?? {
         src: image.src,
         ratio: Number(preview.dataset.ratio),
         points,
       };
-      showImage(photo, image.alt, preview.dataset.photo, preview.dataset.caption, key);
+      showImage(photo, image.alt, preview.dataset.photo, sample?.hint ?? preview.dataset.caption, key);
     });
   }
   document.querySelector('#show-s1-signs').addEventListener('click', () => {
-    document.querySelector('#s1-signs').focus();
+    const summary = document.querySelector('#s1-signs');
+    summary.parentElement.open = true;
+    summary.focus();
   });
   document.querySelector('#show-grade-differences').addEventListener('click', () => {
     document.querySelector('#s1-s2-differences').focus();
