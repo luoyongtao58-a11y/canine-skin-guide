@@ -16,6 +16,8 @@
   const boxStatus = document.querySelector('#photo-box-status');
   const cropPanel = document.querySelector('#photo-crop-panel');
   const cropPhoto = document.querySelector('#photo-crop');
+  const resetFullZoom = bindPhotoZoom(fullViewport, dialog.querySelector('.photo-full-pane .photo-zoom-controls'));
+  const resetCropZoom = bindPhotoZoom(cropPanel.querySelector('.crop-viewport'), cropPanel.querySelector('.photo-zoom-controls'));
   const previews = [...document.querySelectorAll('.photo-preview')];
   const media = new Map();
   const selected = new Map();
@@ -113,6 +115,7 @@
     boxToggle.hidden = !box || !boxEditor.hidden;
     boxToggle.setAttribute('aria-pressed', 'true');
     cropPanel.hidden = !box;
+    resetCropZoom();
     if (!box) return;
     const [left, top, width, height] = box;
     const cropMat = cropPanel.querySelector('.photo-mat');
@@ -128,6 +131,7 @@
     activePhoto = {photo, key};
     const box = savedBox(key, photo.box);
     setBoxEditor(false);
+    resetFullZoom();
     boxStatus.hidden = true;
     renderPhoto(fullViewport, photo, box);
     renderDialogBox(box);
@@ -264,6 +268,11 @@
     boxToggle.setAttribute('aria-pressed', String(!fullTarget.hidden));
   });
   document.querySelector('#close-photo').addEventListener('click', () => dialog.close());
+  document.defaultView?.addEventListener('resize', () => {
+    if (!dialog.open) return;
+    resetFullZoom();
+    resetCropZoom();
+  });
   dialog.addEventListener('close', () => {
     setBoxEditor(false);
     activePhoto = null;

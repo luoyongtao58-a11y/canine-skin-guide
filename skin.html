@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>犬只皮肤评估测试说明</title>
-  <link rel="stylesheet" href="assets/css/skin-guide-pages.css?v=f1ab5d11e0cc">
+  <link rel="stylesheet" href="assets/css/skin-guide-pages.css?v=db657ea447bb">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -294,11 +294,22 @@
       </div>
       <p id="photo-box-status" role="status" hidden></p>
       <div class="photo-dialog-grid">
-        <div class="photo-viewport photo-full-viewport"><span class="photo-mat" style="--photo-ratio:1"><img id="photo-full" alt="" draggable="false"><span class="photo-target" aria-hidden="true" id="edit-photo-target" tabindex="-1" role="group" aria-label="观察框。方向键移动，按住 Shift 加方向键调整大小。" hidden><span class="photo-handle" data-corner="nw" aria-hidden="true"></span><span class="photo-handle" data-corner="ne" aria-hidden="true"></span><span class="photo-handle" data-corner="sw" aria-hidden="true"></span><span class="photo-handle" data-corner="se" aria-hidden="true"></span></span></span></div>
+        <figure class="photo-full-pane">
+          <figcaption class="photo-zoom-toolbar"><span>滚轮缩放，放大后可拖动</span><div class="photo-zoom-controls" role="group" aria-label="原图缩放">
+      <button type="button" data-zoom-action="out" aria-label="缩小原图" disabled>−</button>
+      <button type="button" data-zoom-action="reset" aria-label="重置原图缩放" disabled><span class="photo-zoom-value">100%</span><span class="photo-zoom-reset">重置</span></button>
+      <button type="button" data-zoom-action="in" aria-label="放大原图">＋</button>
+    </div></figcaption>
+          <div class="photo-viewport photo-full-viewport zoomable-photo"><span class="photo-mat" style="--photo-ratio:1"><img id="photo-full" alt="" draggable="false"><span class="photo-target" aria-hidden="true" id="edit-photo-target" tabindex="-1" role="group" aria-label="观察框。方向键移动，按住 Shift 加方向键调整大小。" hidden><span class="photo-handle" data-corner="nw" aria-hidden="true"></span><span class="photo-handle" data-corner="ne" aria-hidden="true"></span><span class="photo-handle" data-corner="sw" aria-hidden="true"></span><span class="photo-handle" data-corner="se" aria-hidden="true"></span></span></span></div>
+        </figure>
         <aside class="photo-detail">
           <figure id="photo-crop-panel" hidden>
-            <figcaption>框内放大</figcaption>
-            <div class="photo-viewport crop-viewport"><span class="photo-mat"><img id="photo-crop" alt="观察框内的局部"></span></div>
+            <figcaption class="photo-zoom-toolbar"><span>框内放大</span><div class="photo-zoom-controls" role="group" aria-label="框内图片缩放">
+      <button type="button" data-zoom-action="out" aria-label="缩小框内图片" disabled>−</button>
+      <button type="button" data-zoom-action="reset" aria-label="重置框内图片缩放" disabled><span class="photo-zoom-value">100%</span><span class="photo-zoom-reset">重置</span></button>
+      <button type="button" data-zoom-action="in" aria-label="放大框内图片">＋</button>
+    </div></figcaption>
+            <div class="photo-viewport crop-viewport zoomable-photo"><span class="photo-mat"><img id="photo-crop" alt="观察框内的局部" draggable="false"></span></div>
           </figure>
           <p id="photo-caption"></p>
         </aside>
@@ -444,7 +455,8 @@
         </article></main>
   </div>
   <script defer src="assets/js/skin-guide-navigation.js?v=1af1d7c84cab"></script>
-<script defer src="assets/js/skin-guide-grading.js?v=a529b223855e"></script>
+<script defer src="assets/js/skin-guide-photo-zoom.js?v=0952247b7f42"></script>
+<script defer src="assets/js/skin-guide-grading.js?v=b05f876680ed"></script>
 <script defer src="assets/js/skin-guide-sampling.js?v=5a97a1948cde"></script>
 <script defer src="assets/js/skin-guide-issues.js?v=e92da4b283c4"></script>
 </body>
