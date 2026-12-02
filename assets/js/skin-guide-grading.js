@@ -63,7 +63,6 @@
   }
   bindRegionTabs(compare.querySelector('[role=tablist]'));
   bindRegionTabs(document.querySelector('#grade-diff-tabs'));
-  bindRegionTabs(document.querySelector('#symptom-tabs'));
 
   const embeddedPhotos = document.querySelector('#comparison-photos');
   let supplied;
