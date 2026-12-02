@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>犬只皮肤评估测试说明</title>
-  <link rel="stylesheet" href="assets/css/skin-guide-pages.css?v=c9dcf069dad8">
+  <link rel="stylesheet" href="assets/css/skin-guide-pages.css?v=bec274d3223e">
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -48,6 +48,7 @@
           <header class="page-head"><p class="section-name">阶段 02 / 06</p><h1 id="heading-grading" tabindex="-1">按部位对比 S0、S1、S2</h1></header>
           <div class="page-body"><section class="body-compare" aria-label="按部位对比 S0 到 S2" data-photos-src="assets/data/comparison-photos.json?v=14b8f9fec66f">
       <div class="compare-instruction"><p>看图上编号和图下依据。打开大图，点编号可逐处放大。</p><div class="compare-shortcuts"><button id="show-grade-differences" type="button">看 S1／S2 差异 <span aria-hidden="true">↓</span></button><button id="show-s1-signs" type="button">S1 样本观察点 <span aria-hidden="true">↓</span></button></div></div>
+      <p id="comparison-load" class="compare-save" role="status">正在加载示例照片…</p>
       <div class="region-tabs" role="tablist" aria-label="选择部位"><button type="button" role="tab" id="tab-side" aria-controls="region-side" aria-selected="true" tabindex="0">躯干</button><button type="button" role="tab" id="tab-belly" aria-controls="region-belly" aria-selected="false" tabindex="-1">腹部</button><button type="button" role="tab" id="tab-head" aria-controls="region-head" aria-selected="false" tabindex="-1">头部</button><button type="button" role="tab" id="tab-ear" aria-controls="region-ear" aria-selected="false" tabindex="-1">耳朵</button></div>
       <section id="region-side" role="tabpanel" aria-labelledby="tab-side">
           <header class="region-heading"><h2>躯干</h2><p>侧胸、身体两侧、背线和腰背</p></header>
@@ -250,84 +251,96 @@
       <div id="grade-diff-pustule" role="tabpanel" aria-labelledby="grade-diff-tab-pustule">
           <div class="grade-diff-photos"><figure class="grade-pair">
               <div class="grade-pair-label s1">S1 · 局部小脓疱</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看S1 · 局部小脓疱" data-photo="脓疱 S1 · 小脓疱 · 图 4" data-compare-slot="belly-s1" data-compare-index="3">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看S1 · 局部小脓疱" data-photo="脓疱 S1 · 小脓疱 · 图 4" data-compare-slot="belly-s1" data-compare-index="3" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="脓疱 S1，红箭头指的是已确认的小脓疱。" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>红箭头指的是已确认的小脓疱。</figcaption>
             </figure><figure class="grade-pair">
               <div class="grade-pair-label s2">S2 分组样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看S2 分组样本" data-photo="脓疱 S2 · 腿根附近多处小凸起" data-compare-slot="pustule-s2" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看S2 分组样本" data-photo="脓疱 S2 · 腿根附近多处小凸起" data-compare-slot="pustule-s2" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="脓疱 S2，看腿根的红点和褐色小点。按脓疱这一项，多处脓疱留下结痂才判 S2。" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>看腿根的红点和褐色小点。按脓疱这一项，多处脓疱留下结痂才判 S2。</figcaption>
             </figure></div>
         </div><div id="grade-diff-hair-loss" role="tabpanel" aria-labelledby="grade-diff-tab-hair-loss" hidden>
           <div class="grade-diff-photos"><figure class="grade-pair">
               <div class="grade-pair-label s1">S1 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看脱毛 S1 对照图" data-photo="脱毛 S1 · 眼周局部稀毛" data-compare-slot="head-s1" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看脱毛 S1 对照图" data-photo="脱毛 S1 · 眼周局部稀毛" data-compare-slot="head-s1" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="脱毛 S1，看眼缘，只有一圈毛较薄。" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>看眼缘，只有一圈毛较薄。</figcaption>
             </figure><figure class="grade-pair">
               <div class="grade-pair-label s2">S2 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看脱毛 S2 对照图" data-photo="脱毛 S2 · 脸颊多处稀毛" data-compare-slot="head-s2" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看脱毛 S2 对照图" data-photo="脱毛 S2 · 脸颊多处稀毛" data-compare-slot="head-s2" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="脱毛 S2，从眼后到耳前，好几处毛薄露皮。" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>从眼后到耳前，好几处毛薄露皮。</figcaption>
             </figure></div>
         </div><div id="grade-diff-side" role="tabpanel" aria-labelledby="grade-diff-tab-side" hidden>
           <div class="grade-diff-photos"><figure class="grade-pair">
               <div class="grade-pair-label s1">S1 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看躯干 S1 对照图" data-photo="躯干 S1 · 局部皮屑 · 图 5" data-compare-slot="side-s1" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看躯干 S1 对照图" data-photo="躯干 S1 · 局部皮屑 · 图 5" data-compare-slot="side-s1" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="躯干 S1，拨开的毛根有一小撮白屑" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>拨开的毛根有一小撮白屑</figcaption>
             </figure><figure class="grade-pair">
               <div class="grade-pair-label s2">S2 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看躯干 S2 对照图" data-photo="躯干 S2 · 多处稀毛露皮" data-compare-slot="side-s2" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看躯干 S2 对照图" data-photo="躯干 S2 · 多处稀毛露皮" data-compare-slot="side-s2" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="躯干 S2，从尾根到腰背，好几处毛薄露皮" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>从尾根到腰背，好几处毛薄露皮</figcaption>
             </figure></div>
         </div><div id="grade-diff-belly" role="tabpanel" aria-labelledby="grade-diff-tab-belly" hidden>
           <div class="grade-diff-photos"><figure class="grade-pair">
               <div class="grade-pair-label s1">S1 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看腹部 S1 对照图" data-photo="腹部 S1 · 红斑 · 图 3" data-compare-slot="belly-s1" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看腹部 S1 对照图" data-photo="腹部 S1 · 红斑 · 图 3" data-compare-slot="belly-s1" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="腹部 S1，白毛分开处有一小片红" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>白毛分开处有一小片红</figcaption>
             </figure><figure class="grade-pair">
               <div class="grade-pair-label s2">S2 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看腹部 S2 对照图" data-photo="腹部 S2 · 腹部较大范围泛红" data-compare-slot="belly-s2" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看腹部 S2 对照图" data-photo="腹部 S2 · 腹部较大范围泛红" data-compare-slot="belly-s2" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="腹部 S2，腹部皮褶旁有一片红点" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>腹部皮褶旁有一片红点</figcaption>
             </figure></div>
         </div><div id="grade-diff-head" role="tabpanel" aria-labelledby="grade-diff-tab-head" hidden>
           <div class="grade-diff-photos"><figure class="grade-pair">
               <div class="grade-pair-label s1">S1 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看头部 S1 对照图" data-photo="头部 S1 · 眼周局部稀毛" data-compare-slot="head-s1" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看头部 S1 对照图" data-photo="头部 S1 · 眼周局部稀毛" data-compare-slot="head-s1" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="头部 S1，眼缘一圈毛较薄" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>眼缘一圈毛较薄</figcaption>
             </figure><figure class="grade-pair">
               <div class="grade-pair-label s2">S2 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看头部 S2 对照图" data-photo="头部 S2 · 脸颊多处稀毛" data-compare-slot="head-s2" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看头部 S2 对照图" data-photo="头部 S2 · 脸颊多处稀毛" data-compare-slot="head-s2" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="头部 S2，眼后到耳前有多处稀毛露皮" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>眼后到耳前有多处稀毛露皮</figcaption>
             </figure></div>
         </div><div id="grade-diff-ear" role="tabpanel" aria-labelledby="grade-diff-tab-ear" hidden>
           <div class="grade-diff-photos"><figure class="grade-pair">
               <div class="grade-pair-label s1">S1 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看耳朵 S1 对照图" data-photo="耳朵 S1 · 耳缘浅色碎屑" data-compare-slot="ear-s1" data-compare-index="0">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看耳朵 S1 对照图" data-photo="耳朵 S1 · 耳缘浅色碎屑" data-compare-slot="ear-s1" data-compare-index="0" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="耳朵 S1，耳缘的毛上散着细白屑" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>耳缘的毛上散着细白屑</figcaption>
             </figure><figure class="grade-pair">
               <div class="grade-pair-label s2">S2 样本</div>
-              <button type="button" class="photo-preview photo-viewport" aria-label="放大看耳朵 S2 对照图" data-photo="耳朵 S2 · 耳根有附着物" data-compare-slot="ear-s2" data-compare-index="1">
+              <button type="button" class="photo-preview photo-viewport" aria-label="放大看耳朵 S2 对照图" data-photo="耳朵 S2 · 耳根有附着物" data-compare-slot="ear-s2" data-compare-index="1" disabled>
                 <span class="photo-mat" style="--photo-ratio:1"><img loading="lazy" alt="耳朵 S2，耳口下方有浅色碎块贴着皮面" draggable="false"><span class="photo-evidence-layer" aria-hidden="true" hidden></span></span><span class="photo-zoom-label" aria-hidden="true">看大图 +</span>
+                <span class="grade-pair-placeholder" aria-hidden="true">正在加载照片…</span>
               </button>
               <figcaption>耳口下方有浅色碎块贴着皮面</figcaption>
             </figure></div>
@@ -359,7 +372,7 @@
       <summary id="s1-signs">S1 样本里的 5 个观察点</summary>
       <div class="rule-content s1-signs-content">
       <p>按兽医看图时指出的位置整理。图 2 同时有丘疹和结痂。</p>
-      <ol><li><strong>丘疹</strong><p>看红圈里的小隆起。同一张图还有结痂。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="4" aria-label="看图 2，丘疹">看图 2 <span aria-hidden="true">↗</span></button></li><li><strong>结痂</strong><p>看红圈内小点表面的附着物。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="4" aria-label="看图 2，结痂">看图 2 <span aria-hidden="true">↗</span></button></li><li><strong>红斑</strong><p>看白毛分开后露出的小片红色。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="0" aria-label="看图 3，红斑">看图 3 <span aria-hidden="true">↗</span></button></li><li><strong>小脓疱</strong><p>看红箭头尖端。图 4 已确认，归 S1。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="3" aria-label="看图 4，小脓疱">看图 4 <span aria-hidden="true">↗</span></button></li><li><strong>局部皮屑</strong><p>看拨开的毛根，白色薄屑集中在一小片皮肤。</p><button type="button" data-sign-slot="side-s1" data-sign-index="0" aria-label="看图 5，局部皮屑">看图 5 <span aria-hidden="true">↗</span></button></li></ol>
+      <ol><li><strong>丘疹</strong><p>看红圈里的小隆起。同一张图还有结痂。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="4" disabled aria-label="看图 2，丘疹">看图 2 <span aria-hidden="true">↗</span></button></li><li><strong>结痂</strong><p>看红圈内小点表面的附着物。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="4" disabled aria-label="看图 2，结痂">看图 2 <span aria-hidden="true">↗</span></button></li><li><strong>红斑</strong><p>看白毛分开后露出的小片红色。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="0" disabled aria-label="看图 3，红斑">看图 3 <span aria-hidden="true">↗</span></button></li><li><strong>小脓疱</strong><p>看红箭头尖端。图 4 已确认，归 S1。</p><button type="button" data-sign-slot="belly-s1" data-sign-index="3" disabled aria-label="看图 4，小脓疱">看图 4 <span aria-hidden="true">↗</span></button></li><li><strong>局部皮屑</strong><p>看拨开的毛根，白色薄屑集中在一小片皮肤。</p><button type="button" data-sign-slot="side-s1" data-sign-index="0" disabled aria-label="看图 5，局部皮屑">看图 5 <span aria-hidden="true">↗</span></button></li></ol>
       <p class="s1-boundary">图 2 的等级请兽医再确认。</p>
       </div>
     </details><details class="rule-detail reference-examples"><summary>看兽医课件图例（第 7–8 页）</summary>
@@ -577,11 +590,11 @@
           <nav class="pagination" aria-label="上一阶段和下一阶段"><a class="page-link prev" href="#questions"><span aria-hidden="true">←</span>问题清单</a></nav>
         </article></main>
   </div>
-  <script defer src="assets/js/skin-guide-navigation.js?v=1af1d7c84cab"></script>
+  <script defer src="assets/js/skin-guide-navigation.js?v=0ec5624c5a22"></script>
 <script defer src="assets/js/skin-guide-photo-zoom.js?v=8bd44a3a31ed"></script>
 <script defer src="assets/js/skin-guide-observation-points.js?v=50fdcff5025c"></script>
-<script defer src="assets/js/skin-guide-photo-point-editor.js?v=67f94dd66eab"></script>
-<script defer src="assets/js/skin-guide-grading.js?v=1a53b96005bc"></script>
+<script defer src="assets/js/skin-guide-photo-point-editor.js?v=45234296252d"></script>
+<script defer src="assets/js/skin-guide-grading.js?v=f61794d95987"></script>
 <script defer src="assets/js/skin-guide-sampling.js?v=5a97a1948cde"></script>
 <script defer src="assets/js/skin-guide-issues.js?v=e92da4b283c4"></script>
 </body>

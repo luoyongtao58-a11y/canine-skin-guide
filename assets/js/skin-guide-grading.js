@@ -1,6 +1,7 @@
-(async () => {
+(() => {
   const compare = document.querySelector('.body-compare');
   const status = document.querySelector('#compare-save');
+  const loadStatus = document.querySelector('#comparison-load');
   const slots = new Map([...compare.querySelectorAll('[data-slot]')].map(slot => [slot.dataset.slot, slot]));
   const dialog = document.querySelector('#photo-dialog');
   const fullPhoto = document.querySelector('#photo-full');
@@ -20,6 +21,7 @@
   const resetFullZoom = bindPhotoZoom(fullViewport, dialog.querySelector('.photo-full-pane .photo-zoom-controls'));
   const resetCropZoom = bindPhotoZoom(cropPanel.querySelector('.crop-viewport'), cropPanel.querySelector('.photo-zoom-controls'));
   const previews = [...document.querySelectorAll('.photo-preview')];
+  const suppliedPreviews = previews.filter(preview => preview.dataset.compareSlot);
   const media = new Map();
   const selected = new Map();
   const editedReasons = new Set();
@@ -30,6 +32,7 @@
   let activePoint = 0;
   let marksVisible = true;
   let shownPoints = [];
+  let supplied = {};
 
   function bindRegionTabs(tabList) {
     if (!tabList) return;
@@ -64,20 +67,19 @@
   bindRegionTabs(compare.querySelector('[role=tablist]'));
   bindRegionTabs(document.querySelector('#grade-diff-tabs'));
 
-  const embeddedPhotos = document.querySelector('#comparison-photos');
-  let supplied;
-  if (embeddedPhotos) {
-    supplied = JSON.parse(embeddedPhotos.textContent);
-  } else {
-    status.textContent = '正在加载对照照片…';
+  async function loadSuppliedPhotos() {
+    const embeddedPhotos = document.querySelector('#comparison-photos');
     try {
-      const response = await fetch(compare.dataset.photosSrc);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      supplied = await response.json();
-      status.textContent = '';
+      if (embeddedPhotos) {
+        supplied = JSON.parse(embeddedPhotos.textContent);
+      } else {
+        const response = await fetch(compare.dataset.photosSrc);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        supplied = await response.json();
+      }
+      loadStatus.textContent = '';
     } catch {
-      status.textContent = '对照照片暂时无法加载，请刷新页面重试。';
-      return;
+      loadStatus.textContent = '示例照片暂时无法加载。可以刷新重试，也可以先添加自己的照片。';
     }
   }
 
@@ -211,11 +213,9 @@
   pointList.addEventListener('click', selectPoint);
   pointLayer.addEventListener('click', selectPoint);
 
-  for (const preview of previews) {
-    const {compareSlot, compareIndex} = preview.dataset;
-    const sample = compareSlot ? supplied[compareSlot][Number(compareIndex)] : null;
+  function bindPreview(preview, sample) {
     if (sample) {
-      preview.dataset.photoKey = photoKey(compareSlot, sample);
+      preview.dataset.photoKey = photoKey(preview.dataset.compareSlot, sample);
       renderPhoto(preview, sample);
     }
     const key = preview.dataset.photoKey;
@@ -231,6 +231,9 @@
       showImage(photo, image.alt, preview.dataset.photo, sample?.hint ?? preview.dataset.caption, key);
     });
   }
+  for (const preview of previews) {
+    if (!preview.dataset.compareSlot) bindPreview(preview);
+  }
   document.querySelector('#show-s1-signs').addEventListener('click', () => {
     const summary = document.querySelector('#s1-signs');
     summary.parentElement.open = true;
@@ -241,13 +244,6 @@
     heading.focus({preventScroll:true});
     heading.scrollIntoView({block:'start'});
   });
-  for (const button of document.querySelectorAll('[data-sign-slot]')) {
-    button.addEventListener('click', () => {
-      const slot = slots.get(button.dataset.signSlot);
-      const photo = supplied[slot.dataset.slot][Number(button.dataset.signIndex)];
-      showImage(photo, photo.title, `${slot.dataset.label} · ${photo.title}`, photo.hint, photoKey(slot.dataset.slot, photo));
-    });
-  }
   document.querySelector('#close-photo').addEventListener('click', () => dialog.close());
   document.defaultView?.addEventListener('resize', () => {
     if (!dialog.open) return;
@@ -292,8 +288,6 @@
       : photo.hint || '请在下方写下观察到的位置和变化。';
     slot.querySelector('.slot-evidence').hidden = false;
   }
-
-  for (const slot of slots.values()) renderSlot(slot);
 
   async function findSuppliedPhoto(id, image) {
     const imported = supplied[id];
@@ -389,7 +383,34 @@
     return database;
   }
 
-  const ready = restore().catch(() => null);
+  async function initializeGallery() {
+    await loadSuppliedPhotos();
+    for (const preview of suppliedPreviews) {
+      const {compareSlot, compareIndex} = preview.dataset;
+      const sample = supplied[compareSlot]?.[Number(compareIndex)];
+      const placeholder = preview.querySelector('.grade-pair-placeholder');
+      if (!sample) {
+        placeholder.textContent = '示例照片暂时无法加载';
+        continue;
+      }
+      bindPreview(preview, sample);
+      placeholder.hidden = true;
+      preview.disabled = false;
+    }
+    for (const button of document.querySelectorAll('[data-sign-slot]')) {
+      const id = button.dataset.signSlot;
+      const photo = supplied[id]?.[Number(button.dataset.signIndex)];
+      if (!photo) continue;
+      button.addEventListener('click', () => {
+        showImage(photo, photo.title, `${slots.get(id).dataset.label} · ${photo.title}`, photo.hint, photoKey(id, photo));
+      });
+      button.disabled = false;
+    }
+    for (const slot of slots.values()) renderSlot(slot);
+    return restore();
+  }
+
+  const ready = initializeGallery().catch(() => null);
 
   async function save(slot, kind, value) {
     const database = await ready;

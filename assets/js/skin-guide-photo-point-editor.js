@@ -143,12 +143,17 @@ function bindPhotoPointEditor(dialog, viewport, onChange, onExit) {
     const previous = mode;
     clearDrawing();
     if (previous !== action) mode = action;
+    else loadFields();
     updateControls();
   }
 
   addButton.addEventListener('click', () => chooseDrawing('add'));
   redrawButton.addEventListener('click', () => chooseDrawing('redraw'));
   shape.addEventListener('change', () => {
+    if (!mode && draft?.[selected]) {
+      chooseDrawing('redraw');
+      return;
+    }
     vertices = [];
     drawPhotoDraft(preview, null, []);
     updateControls();
