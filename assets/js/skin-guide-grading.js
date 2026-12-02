@@ -6,8 +6,6 @@
   const dialog = document.querySelector('#photo-dialog');
   const fullPhoto = document.querySelector('#photo-full');
   const fullViewport = dialog.querySelector('.photo-full-viewport');
-  const fullMat = fullViewport.querySelector('.photo-mat');
-  const fullTarget = fullViewport.querySelector('.photo-target');
   const pointLayer = fullViewport.querySelector('.photo-evidence-layer');
   const pointPanel = document.querySelector('#photo-points');
   const pointList = document.querySelector('#photo-point-list');
@@ -15,12 +13,8 @@
   const pointCaption = document.querySelector('#photo-point-caption');
   const sourceCaption = document.querySelector('#photo-caption');
   const cropTitle = document.querySelector('#photo-crop-title');
-  const boxToggle = document.querySelector('#toggle-photo-box');
-  const adjustButton = document.querySelector('#adjust-photo-box');
-  const boxEditor = document.querySelector('#photo-box-editor');
-  const resetButton = document.querySelector('#reset-photo-box');
-  const saveBoxButton = document.querySelector('#save-photo-box');
-  const boxStatus = document.querySelector('#photo-box-status');
+  const editPointsButton = dialog.querySelector('#edit-photo-points');
+  const markStatus = document.querySelector('#photo-mark-status');
   const cropPanel = document.querySelector('#photo-crop-panel');
   const cropPhoto = document.querySelector('#photo-crop');
   const resetFullZoom = bindPhotoZoom(fullViewport, dialog.querySelector('.photo-full-pane .photo-zoom-controls'));
@@ -31,13 +25,10 @@
   const editedReasons = new Set();
   const pendingFiles = new WeakMap();
   const comparisonSize = 48;
-  const boxStoragePrefix = 'canine-skin-photo-box:v1:';
-  const boxOverrides = new Map();
+  const pointStore = createPhotoPointStore();
   let activePhoto;
   let activePoint = 0;
-  let showingOverview = false;
-  let draftBox;
-  let drag;
+  let shownPoints = [];
 
   function selectRegion(target, moveFocus = false) {
     for (const tab of tabs) {
@@ -89,44 +80,16 @@
     return JSON.stringify([id, photo.name, photo.fileVersion || '']);
   }
 
-  function savedBox(key, original) {
-    if (!boxOverrides.has(key)) {
-      try {
-        const box = JSON.parse(localStorage.getItem(boxStoragePrefix + key));
-        const valid = Array.isArray(box) && box.length === 4 && box.every(Number.isFinite)
-          && box[0] >= 0 && box[1] >= 0 && box[2] > 0 && box[3] > 0
-          && box[0] + box[2] <= 100.000001 && box[1] + box[3] <= 100.000001;
-        boxOverrides.set(key, valid ? box : null);
-      } catch {
-        boxOverrides.set(key, null);
-      }
-    }
-    return boxOverrides.get(key) ?? original;
-  }
-
-  function drawOutline(target, box) {
-    target.hidden = !box;
-    if (!box) return;
-    const [left, top, width, height] = box;
-    Object.assign(target.style, {
-      left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%`,
-    });
-  }
-
-  function renderPhoto(viewport, photo, box) {
+  function renderPhoto(viewport, photo) {
     viewport.querySelector('.photo-mat').style.setProperty('--photo-ratio', photo.ratio || 1);
     viewport.querySelector('img').src = photo.src;
-    drawOutline(viewport.querySelector('.photo-target'), box);
   }
 
-  function renderDialogBox(box) {
-    const points = activePhoto.photo.points ?? [];
-    const editing = !boxEditor.hidden;
-    const point = !editing && !showingOverview ? points[activePoint] : undefined;
-    pointLayer.hidden = !point;
-    pointPanel.hidden = editing || !points.length;
-    pointFocus.hidden = !point;
-    pointCaption.hidden = !point;
+  function renderDialogPoints() {
+    const point = shownPoints[activePoint];
+    pointPanel.hidden = !shownPoints.length;
+    pointFocus.hidden = !point || pointEditor.active;
+    pointCaption.hidden = !point?.hint || pointEditor.active;
     if (point) {
       pointFocus.textContent = point.name;
       pointCaption.textContent = point.hint;
@@ -138,18 +101,13 @@
       element.classList.toggle('is-active', selectedPoint);
       if (element.tagName === 'BUTTON') element.setAttribute('aria-pressed', String(selectedPoint));
     }
-    drawOutline(fullTarget, point ? undefined : box);
-    boxToggle.hidden = !box || editing;
-    boxToggle.setAttribute('aria-pressed', String(!fullTarget.hidden));
 
-    const crop = point ? cropAroundPoint(point) : box;
-    cropPanel.hidden = !crop;
-    cropTitle.textContent = point ? `观察点 ${activePoint + 1} · 局部放大` : '框内放大';
+    cropPanel.hidden = !point;
     resetCropZoom();
-    if (!crop) return;
-    const [left, top, width, height] = crop;
-    const cropMat = cropPanel.querySelector('.photo-mat');
-    cropMat.style.setProperty('--photo-ratio', activePhoto.photo.ratio * width / height);
+    if (!point) return;
+    cropTitle.textContent = `观察点 ${activePoint + 1} · 局部放大`;
+    const [left, top, width, height] = cropAroundPoint(point);
+    cropPanel.querySelector('.photo-mat').style.setProperty('--photo-ratio', activePhoto.photo.ratio * width / height);
     Object.assign(cropPhoto.style, {
       left: `${-100 * left / width}%`, top: `${-100 * top / height}%`,
       width: `${10000 / width}%`, height: `${10000 / height}%`,
@@ -157,18 +115,9 @@
     if (cropPhoto.getAttribute('src') !== activePhoto.photo.src) cropPhoto.src = activePhoto.photo.src;
   }
 
-  function showImage(photo, alt, title, caption, key) {
-    activePhoto = {photo, key};
-    activePoint = 0;
-    showingOverview = false;
-    const box = savedBox(key, photo.box);
-    setBoxEditor(false);
-    resetFullZoom();
-    boxStatus.hidden = true;
-    renderPhoto(fullViewport, photo, box);
-    drawPhotoPoints(fullViewport, photo.points ?? [], true);
+  function drawPointChoices() {
     pointList.replaceChildren();
-    (photo.points ?? []).forEach((point, index) => {
+    shownPoints.forEach((point, index) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.pointIndex = String(index);
@@ -177,141 +126,80 @@
       number.textContent = index + 1;
       const name = document.createElement('span');
       name.className = 'photo-point-name';
-      name.textContent = point.name;
-      button.title = point.name;
+      name.textContent = point.name || '未命名';
+      button.title = name.textContent;
       button.append(number, name);
       pointList.append(button);
     });
-    renderDialogBox(box);
+  }
+
+  function showPoints(points, index, rebuildChoices) {
+    shownPoints = points;
+    activePoint = Math.max(0, Math.min(index, points.length - 1));
+    drawPhotoPoints(fullViewport, points, true);
+    if (rebuildChoices) drawPointChoices();
+    renderDialogPoints();
+  }
+
+  const pointEditor = bindPhotoPointEditor(dialog, fullViewport, showPoints, (changed, index) => {
+    const {key, photo} = activePhoto;
+    if (changed) {
+      const persisted = pointStore.save(key, changed);
+      for (const [id, slot] of slots) {
+        const current = gallery(id)[selected.get(id) ?? 0];
+        if (current && photoKey(id, current) === key) renderSlot(slot);
+      }
+      for (const preview of previews) {
+        if (preview.dataset.photoKey === key) drawPhotoPoints(preview, changed);
+      }
+      markStatus.hidden = false;
+      markStatus.textContent = persisted ? '标注已保存在当前浏览器。' : '标注已显示，刷新前有效。';
+    }
+    showPoints(pointStore.get(key, photo.points ?? []), index, true);
+  });
+
+  editPointsButton.addEventListener('click', () => {
+    markStatus.hidden = true;
+    const {photo, key} = activePhoto;
+    pointEditor.open(pointStore.get(key, photo.points ?? []), photo.points ?? [], activePoint);
+  });
+
+  function showImage(photo, alt, title, caption, key) {
+    activePhoto = {photo, key};
+    pointEditor.close();
+    resetFullZoom();
+    markStatus.hidden = true;
+    renderPhoto(fullViewport, photo);
     fullPhoto.alt = alt;
     document.querySelector('#photo-title').textContent = title;
     sourceCaption.textContent = caption;
-    adjustButton.textContent = box ? '调整观察框' : '添加观察框';
+    showPoints(pointStore.get(key, photo.points ?? []), 0, true);
     dialog.showModal();
   }
 
   function selectPoint(event) {
     const button = event.target.closest('button[data-point-index]');
     if (!button) return;
-    activePoint = Number(button.dataset.pointIndex);
-    showingOverview = false;
-    resetFullZoom();
-    renderDialogBox(savedBox(activePhoto.key, activePhoto.photo.box));
+    const index = Number(button.dataset.pointIndex);
+    if (pointEditor.active) pointEditor.select(index);
+    else {
+      activePoint = index;
+      resetFullZoom();
+      renderDialogPoints();
+    }
   }
   pointList.addEventListener('click', selectPoint);
   pointLayer.addEventListener('click', selectPoint);
 
-  function setBoxEditor(enabled) {
-    boxEditor.hidden = !enabled;
-    adjustButton.hidden = enabled;
-    dialog.classList.toggle('is-editing', enabled);
-    fullTarget.tabIndex = enabled ? 0 : -1;
-    fullTarget.setAttribute('aria-hidden', String(!enabled));
-    drag = null;
-  }
-
-  function restoreViewingMode() {
-    const box = savedBox(activePhoto.key, activePhoto.photo.box);
-    setBoxEditor(false);
-    renderDialogBox(box);
-    adjustButton.textContent = box ? '调整观察框' : '添加观察框';
-    adjustButton.focus();
-  }
-
-  adjustButton.addEventListener('click', () => {
-    const {photo, key} = activePhoto;
-    draftBox = (savedBox(key, photo.box) || [25, 25, 50, 50]).slice();
-    resetButton.textContent = photo.box ? '恢复原框' : '清除观察框';
-    boxStatus.hidden = true;
-    setBoxEditor(true);
-    renderDialogBox(draftBox);
-    fullTarget.focus();
-  });
-  resetButton.addEventListener('click', () => {
-    draftBox = activePhoto.photo.box?.slice() ?? null;
-    renderDialogBox(draftBox);
-    if (!draftBox) saveBoxButton.focus();
-  });
-  document.querySelector('#cancel-photo-box').addEventListener('click', restoreViewingMode);
-  saveBoxButton.addEventListener('click', () => {
-    const {photo, key} = activePhoto;
-    const override = draftBox && !draftBox.every((value, index) => value === photo.box?.[index]) ? draftBox : null;
-    boxOverrides.set(key, override);
-    let persisted = true;
-    try {
-      if (override) localStorage.setItem(boxStoragePrefix + key, JSON.stringify(override));
-      else localStorage.removeItem(boxStoragePrefix + key);
-    } catch {
-      persisted = false;
-    }
-    for (const [id, slot] of slots) {
-      const current = gallery(id)[selected.get(id) ?? 0];
-      if (current && photoKey(id, current) === key) renderSlot(slot);
-    }
-    for (const preview of previews) {
-      if (preview.dataset.photoKey === key) drawOutline(preview.querySelector('.photo-target'), override);
-    }
-    showingOverview = Boolean(draftBox);
-    restoreViewingMode();
-    boxStatus.hidden = false;
-    boxStatus.textContent = persisted ? '已保存在当前浏览器。' : '已显示调整，刷新前有效。';
-  });
-
-  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-  function moveBox(box, dx, dy, corner) {
-    const [x, y, width, height] = box;
-    if (!corner) return [clamp(x + dx, 0, 100 - width), clamp(y + dy, 0, 100 - height), width, height];
-    const right = x + width;
-    const bottom = y + height;
-    const minSize = 4;
-    const left = corner.includes('w') ? clamp(x + dx, 0, right - minSize) : x;
-    const top = corner.includes('n') ? clamp(y + dy, 0, bottom - minSize) : y;
-    const nextRight = corner.includes('e') ? clamp(right + dx, left + minSize, 100) : right;
-    const nextBottom = corner.includes('s') ? clamp(bottom + dy, top + minSize, 100) : bottom;
-    return [left, top, nextRight - left, nextBottom - top];
-  }
-
-  fullTarget.addEventListener('pointerdown', event => {
-    if (boxEditor.hidden || !draftBox || drag || event.button !== 0) return;
-    const {width, height} = fullMat.getBoundingClientRect();
-    if (!width || !height) return;
-    event.preventDefault();
-    fullTarget.focus();
-    fullTarget.setPointerCapture(event.pointerId);
-    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, width, height, box: draftBox, corner: event.target.dataset.corner};
-  });
-  fullTarget.addEventListener('pointermove', event => {
-    if (drag?.id !== event.pointerId) return;
-    const dx = (event.clientX - drag.x) * 100 / drag.width;
-    const dy = (event.clientY - drag.y) * 100 / drag.height;
-    draftBox = moveBox(drag.box, dx, dy, drag.corner);
-    renderDialogBox(draftBox);
-  });
-  fullTarget.addEventListener('lostpointercapture', event => {
-    if (drag?.id === event.pointerId) drag = null;
-  });
-  fullTarget.addEventListener('keydown', event => {
-    if (boxEditor.hidden || !draftBox) return;
-    const delta = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
-    if (!delta) return;
-    event.preventDefault();
-    draftBox = moveBox(draftBox, ...delta, event.shiftKey ? 'se' : '');
-    renderDialogBox(draftBox);
-  });
-
   for (const preview of previews) {
     const key = preview.dataset.photoKey;
-    const original = preview.dataset.box.split(',').map(Number);
     const points = JSON.parse(preview.dataset.points);
-    const currentBox = savedBox(key, original);
-    drawOutline(preview.querySelector('.photo-target'), currentBox === original ? undefined : currentBox);
-    drawPhotoPoints(preview, points);
+    drawPhotoPoints(preview, pointStore.get(key, points));
     preview.addEventListener('click', () => {
       const image = preview.querySelector('img');
       const photo = {
         src: image.src,
         ratio: Number(preview.dataset.ratio),
-        box: original,
         points,
       };
       showImage(photo, image.alt, preview.dataset.photo, preview.dataset.caption, key);
@@ -327,15 +215,6 @@
       showImage(photo, photo.title, `${slot.dataset.label} · ${photo.title}`, photo.hint, photoKey(slot.dataset.slot, photo));
     });
   }
-  boxToggle.addEventListener('click', () => {
-    if (activePhoto.photo.points?.length) {
-      showingOverview = !showingOverview;
-      renderDialogBox(savedBox(activePhoto.key, activePhoto.photo.box));
-      return;
-    }
-    fullTarget.hidden = !fullTarget.hidden;
-    boxToggle.setAttribute('aria-pressed', String(!fullTarget.hidden));
-  });
   document.querySelector('#close-photo').addEventListener('click', () => dialog.close());
   document.defaultView?.addEventListener('resize', () => {
     if (!dialog.open) return;
@@ -343,7 +222,7 @@
     resetCropZoom();
   });
   dialog.addEventListener('close', () => {
-    setBoxEditor(false);
+    pointEditor.close();
     activePhoto = null;
     fullPhoto.removeAttribute('src');
     cropPhoto.removeAttribute('src');
@@ -362,9 +241,8 @@
     const index = selected.get(id) ?? 0;
     const photo = items[index];
     const view = slot.querySelector('.slot-view');
-    const points = photo.points ?? [];
-    const box = savedBox(photoKey(id, photo), photo.box);
-    renderPhoto(view, photo, points.length && box === photo.box ? undefined : box);
+    const points = pointStore.get(photoKey(id, photo), photo.points ?? []);
+    renderPhoto(view, photo);
     drawPhotoPoints(view, points);
     view.querySelector('img').alt = photo.title ? `${slot.dataset.label}，${photo.title}` : `${slot.dataset.label}自选图`;
     view.hidden = false;
