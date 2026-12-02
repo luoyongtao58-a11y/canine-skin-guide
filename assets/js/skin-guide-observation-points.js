@@ -28,6 +28,12 @@ function drawPhotoPoints(viewport, points, interactive = false) {
 
   points.forEach((point, index) => {
     const [left, top] = point.bounds;
+    let [pinX, pinY] = [left, top];
+    if (point.outline?.length) {
+      const distance = ([x, y]) => Math.hypot(x - left, y - top);
+      const nearestEdge = point.outline.reduce((nearest, vertex) => distance(vertex) < distance(nearest) ? vertex : nearest);
+      if (distance(nearestEdge) > 12) [pinX, pinY] = nearestEdge;
+    }
     const shape = photoPointShape(point);
     shape.setAttribute('class', 'photo-evidence-outline');
     shape.setAttribute('data-point-index', index);
@@ -36,8 +42,8 @@ function drawPhotoPoints(viewport, points, interactive = false) {
     const pin = document.createElement(interactive ? 'button' : 'span');
     pin.className = 'photo-evidence-pin';
     pin.dataset.pointIndex = String(index);
-    pin.style.left = `${left}%`;
-    pin.style.top = `${top}%`;
+    pin.style.left = `${pinX}%`;
+    pin.style.top = `${pinY}%`;
     pin.textContent = index + 1;
     if (interactive) {
       pin.type = 'button';
