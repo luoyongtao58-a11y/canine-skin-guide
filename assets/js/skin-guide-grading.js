@@ -13,6 +13,7 @@
   const pointCaption = document.querySelector('#photo-point-caption');
   const sourceCaption = document.querySelector('#photo-caption');
   const cropTitle = document.querySelector('#photo-crop-title');
+  const toggleMarksButton = dialog.querySelector('#toggle-photo-marks');
   const editPointsButton = dialog.querySelector('#edit-photo-points');
   const markStatus = document.querySelector('#photo-mark-status');
   const cropPanel = document.querySelector('#photo-crop-panel');
@@ -28,6 +29,7 @@
   const pointStore = createPhotoPointStore();
   let activePhoto;
   let activePoint = 0;
+  let marksVisible = true;
   let shownPoints = [];
 
   function selectRegion(target, moveFocus = false) {
@@ -86,15 +88,19 @@
   }
 
   function renderDialogPoints() {
-    const point = shownPoints[activePoint];
+    const editing = pointEditor.active;
+    const point = marksVisible || editing ? shownPoints[activePoint] : undefined;
+    pointLayer.hidden = !point;
+    toggleMarksButton.hidden = editing || !shownPoints.length;
+    toggleMarksButton.textContent = marksVisible ? '看原图' : '显示标注';
     pointPanel.hidden = !shownPoints.length;
-    pointFocus.hidden = !point || pointEditor.active;
-    pointCaption.hidden = !point?.hint || pointEditor.active;
+    pointFocus.hidden = !point || editing;
+    pointCaption.hidden = !point?.hint || editing;
     if (point) {
       pointFocus.textContent = point.name;
       pointCaption.textContent = point.hint;
     }
-    sourceCaption.hidden = Boolean(point);
+    sourceCaption.hidden = Boolean(shownPoints.length);
 
     for (const element of [...pointLayer.querySelectorAll('[data-point-index]'), ...pointList.children]) {
       const selectedPoint = Boolean(point) && Number(element.dataset.pointIndex) === activePoint;
@@ -144,6 +150,7 @@
   const pointEditor = bindPhotoPointEditor(dialog, fullViewport, showPoints, (changed, index) => {
     const {key, photo} = activePhoto;
     if (changed) {
+      marksVisible = true;
       const persisted = pointStore.save(key, changed);
       for (const [id, slot] of slots) {
         const current = gallery(id)[selected.get(id) ?? 0];
@@ -158,6 +165,10 @@
     showPoints(pointStore.get(key, photo.points ?? []), index, true);
   });
 
+  toggleMarksButton.addEventListener('click', () => {
+    marksVisible = !marksVisible;
+    renderDialogPoints();
+  });
   editPointsButton.addEventListener('click', () => {
     markStatus.hidden = true;
     const {photo, key} = activePhoto;
@@ -166,6 +177,7 @@
 
   function showImage(photo, alt, title, caption, key) {
     activePhoto = {photo, key};
+    marksVisible = true;
     pointEditor.close();
     resetFullZoom();
     markStatus.hidden = true;
@@ -183,9 +195,12 @@
     const index = Number(button.dataset.pointIndex);
     if (pointEditor.active) pointEditor.select(index);
     else {
+      const wasSelected = marksVisible && activePoint === index;
+      if (activePoint !== index) resetFullZoom();
       activePoint = index;
-      resetFullZoom();
+      marksVisible = !wasSelected;
       renderDialogPoints();
+      if (wasSelected && event.currentTarget === pointLayer) pointList.children[index]?.focus({preventScroll:true});
     }
   }
   pointList.addEventListener('click', selectPoint);

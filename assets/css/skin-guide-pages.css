@@ -178,7 +178,7 @@ thead { background: var(--pale); color: var(--quiet); }
 .photo-evidence-layer { position: absolute; inset: 0; z-index: 2; color: #a52f43; pointer-events: none; }
 .photo-evidence-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .photo-evidence-outline { stroke: #f25c64; stroke-width: 1.8px; fill: none; filter: drop-shadow(0 0 1px #301a24); }
-.photo-evidence-outline.is-active { stroke: #ff5267; stroke-width: 2.6px; fill: #ff526719; }
+.photo-evidence-outline.is-active { stroke: #ff5267; stroke-width: 2.6px; }
 .photo-evidence-pin { position: absolute; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border: 1px solid #fff5f4; border-radius: 50%; background: #a52f43; color: white; font-size: 11px; font-weight: 750; line-height: 1; transform: translate(-48%,-62%) scale(calc(1 / var(--photo-zoom, 1))); box-shadow: 0 0 0 1px #642838; }
 button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; pointer-events: auto; }
 .photo-evidence-pin.is-active { background: #781f32; box-shadow: 0 0 0 2px #ffadb7; }
