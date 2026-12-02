@@ -146,8 +146,8 @@ thead { background: var(--pale); color: var(--quiet); }
 
 .compare-instruction { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; color: var(--quiet); font-size: 14px; }
 .compare-shortcuts { display: flex; flex-wrap: wrap; column-gap: 16px; }
-.compare-instruction button, .s1-signs li button, .grade-diff-review button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
-.compare-instruction button:hover, .s1-signs li button:hover, .grade-diff-review button:hover { text-decoration: underline; }
+.compare-instruction button, .s1-signs li button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: var(--accent-ink); font-weight: 700; white-space: nowrap; }
+.compare-instruction button:hover, .s1-signs li button:hover { text-decoration: underline; }
 .region-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 9px; background: var(--pale); }
 .region-tabs button { min-height: 43px; padding: 4px 8px; border: 1px solid transparent; border-radius: 6px; color: var(--quiet); background: transparent; font-size: 14px; white-space: nowrap; }
 .region-tabs button:hover { background: var(--white); }
@@ -230,8 +230,6 @@ button.photo-evidence-pin { min-width: 25px; height: 25px; font-size: 13px; poin
 .grade-diff-signs > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; padding: 7px 0; }
 .grade-diff-signs dt { font-weight: 700; }
 .grade-diff-signs dd { margin: 0; }
-.grade-diff-review { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; margin-top: 10px; padding: 6px 10px; border-inline-start: 3px solid var(--control); background: var(--pale); font-size: 14px; }
-.grade-diff-review p { flex: 1 1 25ch; }
 .s1-signs-content > p { color: var(--quiet); font-size: 14px; }
 .page-body .s1-signs ol { list-style: none; padding: 0; margin: 10px 0 0; border-top: 1px solid var(--line); }
 .page-body .s1-signs li { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 5px 12px; min-height: 48px; margin: 0; border-bottom: 1px solid var(--line); }

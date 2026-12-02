@@ -2024,27 +2024,6 @@
         }
       ],
       "ratio": 0.75
-    },
-    {
-      "src": "assets/images/comparison/belly-s1/04-3be59be05077.webp",
-      "name": "img_v3_02180_61e6e203-6716-4422-af42-d7c17d73f7fg.jpg",
-      "hint": "小脓疱已确认，按 S2 记录。看红箭头尖端、毛缝里的小点。",
-      "title": "小脓疱 · 图 4",
-      "points": [
-        {
-          "name": "腹侧毛缝内、原图红箭头尖端",
-          "hint": "看红箭头尖端、毛缝里的小脓疱。这张图已确认，按 S2 记录。",
-          "shape": "ellipse",
-          "bounds": [
-            34,
-            58,
-            12,
-            11
-          ]
-        }
-      ],
-      "ratio": 0.75,
-      "originalSlot": "belly-s1"
     }
   ],
   "head-s0": [
@@ -4043,6 +4022,26 @@
       "ratio": 1.0
     },
     {
+      "src": "assets/images/comparison/belly-s1/04-3be59be05077.webp",
+      "name": "img_v3_02180_61e6e203-6716-4422-af42-d7c17d73f7fg.jpg",
+      "hint": "看红箭头尖端、毛缝里的小脓疱。这张是已确认的 S1 样本。",
+      "title": "小脓疱 · 图 4",
+      "points": [
+        {
+          "name": "腹侧毛缝内、原图红箭头尖端",
+          "hint": "看红箭头尖端、毛缝里的小脓疱。这张是已确认的 S1 样本。",
+          "shape": "ellipse",
+          "bounds": [
+            34,
+            58,
+            12,
+            11
+          ]
+        }
+      ],
+      "ratio": 0.75
+    },
+    {
       "src": "assets/images/comparison/belly-s1/05-1b2e8476f5de.webp",
       "name": "img_v3_02180_29751588-f6e9-4bf8-819a-dc14d48ec7bg.jpg",
       "hint": "看红圈下半部的粉红小点。兽医反馈这片有丘疹和结痂，单张照片较难逐个区分。原分组为 S1，待复核。",
@@ -4333,7 +4332,7 @@
       "src": "assets/images/comparison/pustule-s2/01-9cc50b6d3a4f.webp",
       "name": "stream脓包.jpg",
       "title": "腿根附近多处小凸起",
-      "hint": "看腹部靠两侧腿根的皮肤。红点和小凸起分布在不同位置，有些顶端颜色较浅。",
+      "hint": "看腹部两侧腿根的红点、小凸起和褐色小点。要按这一项判 S2，需要确认多处脓疱留下了痂。",
       "points": [
         {
           "name": "画面左侧腿根下方",
@@ -4348,7 +4347,7 @@
         },
         {
           "name": "画面右侧腿根的亮处",
-          "hint": "在右侧腿根内侧，可见几个分开的红点和小凸起。点编号放大看它们的位置和形状。",
+          "hint": "看右腿根的红点和褐色小点。看不清褐色小点是不是脓疱留下的痂时，先记待复核。",
           "shape": "ellipse",
           "bounds": [
             66.8,
