@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "犬动作工作台 · 双列表",
+  "version": "1.0.18.3",
+  "description": "A/D 切换已标注，左右键切换疑似。B 批量通过，W 批量撤销，再按同键停止。X 标为静止/休息。L 在已标注改当前条，在疑似开始或停止一键活动。",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "打开犬动作工作台",
+    "default_popup": "popup.html"
+  },
+  "version_name": "1.0.18.3 双列表 B 批量通过"
+}
