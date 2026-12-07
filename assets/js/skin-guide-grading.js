@@ -63,9 +63,22 @@
       event.preventDefault();
       selectRegion(tabs[target], true);
     });
+    return selectRegion;
   }
+  const selectReviewMode = bindRegionTabs(document.querySelector('#review-modes'));
   bindRegionTabs(compare.querySelector('[role=tablist]'));
   bindRegionTabs(document.querySelector('#grade-diff-tabs'));
+
+  function showLinkedReference() {
+    const hash = location.hash;
+    if (!['#s1-s2-differences', '#s1-signs', '#shared-grade-signs', '#course-examples'].includes(hash)) return;
+    selectReviewMode(document.querySelector(hash === '#course-examples' ? '#mode-reference' : '#show-grade-differences'));
+    const target = document.querySelector(hash);
+    if (target.matches('summary')) target.parentElement.open = true;
+    target.scrollIntoView({block:'start'});
+  }
+  showLinkedReference();
+  document.defaultView?.addEventListener('hashchange', showLinkedReference);
 
   async function loadLocalPhotos() {
     // A classic script can read the packaged catalog when file:// blocks fetch.
@@ -253,16 +266,6 @@
   for (const preview of previews) {
     if (!preview.dataset.compareSlot) bindPreview(preview);
   }
-  document.querySelector('#show-s1-signs').addEventListener('click', () => {
-    const summary = document.querySelector('#s1-signs');
-    summary.parentElement.open = true;
-    summary.focus();
-  });
-  document.querySelector('#show-grade-differences').addEventListener('click', () => {
-    const heading = document.querySelector('#s1-s2-differences');
-    heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'start'});
-  });
   document.querySelector('#close-photo').addEventListener('click', () => dialog.close());
   document.defaultView?.addEventListener('resize', () => {
     if (!dialog.open) return;
