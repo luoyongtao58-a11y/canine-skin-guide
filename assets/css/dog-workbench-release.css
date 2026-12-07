@@ -1,0 +1,21 @@
+.release-width { width: min(820px, calc(100% - 32px)); margin-inline: auto; }
+.release { margin-block: clamp(24px, 7vw, 68px); }
+.release-intro { padding: clamp(24px, 5vw, 44px); background: var(--lavender); }
+.release-intro h1 { margin-bottom: 12px; }
+.release-intro kbd, .release-install code { font: inherit; font-weight: 700; }
+.release-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 23px;
+  padding: 8px 20px;
+  color: var(--white);
+  background: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.release-download:hover { background: var(--accent-hover); }
+.release-install { margin-top: clamp(26px, 5vw, 42px); padding-inline: clamp(0px, 3vw, 16px); }
+.release-install h2 { font-size: 21px; }
+.release-install ol { margin: 0; padding-left: 1.45em; }
+.release-install li + li { margin-top: 8px; }

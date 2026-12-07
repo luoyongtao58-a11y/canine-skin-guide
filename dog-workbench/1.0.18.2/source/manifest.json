@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "犬动作工作台 · 双列表",
+  "version": "1.0.18.2",
+  "description": "A/D 切换已标注，左右方向键切换疑似。X 将当前片段标为静止/休息。L 在已标注列表改单条活动，在疑似列表开始或停止一键活动。",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "打开犬动作工作台",
+    "default_popup": "popup.html"
+  },
+  "version_name": "1.0.18.2 双列表 X 静止/休息"
+}
