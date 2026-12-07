@@ -67,11 +67,30 @@
   bindRegionTabs(compare.querySelector('[role=tablist]'));
   bindRegionTabs(document.querySelector('#grade-diff-tabs'));
 
+  async function loadLocalPhotos() {
+    // A classic script can read the packaged catalog when file:// blocks fetch.
+    const script = document.createElement('script');
+    script.src = compare.dataset.photosLocalSrc;
+    try {
+      await new Promise((resolve, reject) => {
+        script.onload = resolve;
+        script.onerror = () => reject(new Error('Local photo catalog could not load'));
+        document.head.append(script);
+      });
+      if (!script.comparisonPhotos) throw new Error('Local photo catalog is empty');
+      return script.comparisonPhotos;
+    } finally {
+      script.remove();
+    }
+  }
+
   async function loadSuppliedPhotos() {
     const embeddedPhotos = document.querySelector('#comparison-photos');
     try {
       if (embeddedPhotos) {
         supplied = JSON.parse(embeddedPhotos.textContent);
+      } else if (location.protocol === 'file:') {
+        supplied = await loadLocalPhotos();
       } else {
         const response = await fetch(compare.dataset.photosSrc);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
