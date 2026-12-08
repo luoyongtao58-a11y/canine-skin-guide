@@ -13,9 +13,9 @@
 
 ## 犬动作工作台
 
-**双列表 1.0.18.3** 是 Windows 上的 Microsoft Edge 扩展。在团队标注平台上打开任务后，可以用键盘切片、循环看片、改标和提交。动作由标注员判断，扩展按你的操作把结果写入原工作台。
+**双列表 1.0.18.4** 是 Windows 上的 Microsoft Edge 扩展。在团队标注平台上打开任务后，可以用键盘切片、循环看片、改标和提交。动作由标注员判断，扩展按你的操作把结果写入原工作台。
 
-[打开工作台下载页](https://luoyongtao58-a11y.github.io/canine-skin-guide/dog-workbench.html) · [查看 1.0.18.3 源码](dog-workbench/1.0.18.3/source)
+[打开工作台下载页](https://luoyongtao58-a11y.github.io/canine-skin-guide/dog-workbench.html) · [查看 1.0.18.4 源码](dog-workbench/1.0.18.4/source)
 
 ### 安装和配置
 
@@ -57,7 +57,8 @@
 | `E`／`H`／`K` | 舔前肢／舔后肢／啃后肢 |
 | `O`／`J`／`F` | 喝水／进食／吠叫 |
 | `L` | 疑似区开始或停止一键活动。已标注区将当前条改为活动 |
-| `P`／`Q` | 调用当前行的「排除」／撤回当前条 |
+| `P` | 当前片段标为「刨挖」，两列表均可使用 |
+| `Q` | 撤回当前条 |
 | `V` | 展开或收起已标注列表 |
 | `B`／`W` | 按当前筛选批量通过／批量撤销符合条件的已标注片段，再按同键停止后续操作 |
 | `N` | 提交、确认并打开同项目下一条可编辑任务 |
@@ -74,11 +75,11 @@
 
 | 模块 | 实现 | 源码 |
 | --- | --- | --- |
-| 本机配置和权限 | 构建脚本校验工作台根地址，为 `dist` 写入内容脚本匹配范围和 `host_permissions`。团队地址存放在本机 `.local/site.json`。 | [`build.cjs`](dog-workbench/1.0.18.3/source/scripts/build.cjs)、[`site-config.js`](dog-workbench/1.0.18.3/source/site-config.js) |
-| 面板和后台 | 内容脚本用 Shadow DOM 隔开面板与原网页的样式。扩展弹窗和 Service Worker 通过 `chrome.scripting` 在允许的站点上接入面板。 | [`shell.js`](dog-workbench/1.0.18.3/source/shell.js)、[`service-worker.js`](dog-workbench/1.0.18.3/source/service-worker.js) |
-| 切片和标签 | 疑似和已标注各自维护选中行。疑似列表监听页面变化，结合片段起止时间和轨道定位当前行。标签键映射到平台的一级、二级标签，再调用原网页控件。 | [`player.js`](dog-workbench/1.0.18.3/source/player.js)、[`labeled-navigation.js`](dog-workbench/1.0.18.3/source/labeled-navigation.js)、[`workbench-shortcuts.js`](dog-workbench/1.0.18.3/source/workbench-shortcuts.js) |
-| 批量标注和进度 | 一键活动先锁定符合条件的行，逐条等待原网页回显，再记录进度。进度使用 `chrome.storage.local` 和网页本地备份，并校验写入结果。 | [`review.js`](dog-workbench/1.0.18.3/source/review.js)、[`storage.js`](dog-workbench/1.0.18.3/source/storage.js) |
-| 批量通过和撤销 | `B`／`W` 共用已标注列表的筛选检查、逐条回显校验和翻页流程。`B` 使用原行的「通过」，并处理可识别的单条确认框。任务或筛选变化时停止。 | [`workbench-shortcuts.js`](dog-workbench/1.0.18.3/source/workbench-shortcuts.js)、[`labeled-navigation.js`](dog-workbench/1.0.18.3/source/labeled-navigation.js) |
-| 提交和跳转 | `N` 调用原网页的提交与确认控件。流程按阶段记录在 `sessionStorage`，每次点击前核对任务，防止页面跳转后重复执行。疑似片段还有待确认时，提交前会提示。 | [`flow.js`](dog-workbench/1.0.18.3/source/flow.js)、[`workbench.js`](dog-workbench/1.0.18.3/source/workbench.js)、[`suspect-gate.js`](dog-workbench/1.0.18.3/source/suspect-gate.js) |
+| 本机配置和权限 | 构建脚本校验工作台根地址，为 `dist` 写入内容脚本匹配范围和 `host_permissions`。团队地址存放在本机 `.local/site.json`。 | [`build.cjs`](dog-workbench/1.0.18.4/source/scripts/build.cjs)、[`site-config.js`](dog-workbench/1.0.18.4/source/site-config.js) |
+| 面板和后台 | 内容脚本用 Shadow DOM 隔开面板与原网页的样式。扩展弹窗和 Service Worker 通过 `chrome.scripting` 在允许的站点上接入面板。 | [`shell.js`](dog-workbench/1.0.18.4/source/shell.js)、[`service-worker.js`](dog-workbench/1.0.18.4/source/service-worker.js) |
+| 切片和标签 | 疑似和已标注各自维护选中行。疑似列表监听页面变化，结合片段起止时间和轨道定位当前行。标签键映射到平台的一级、二级标签，再调用原网页控件。 | [`player.js`](dog-workbench/1.0.18.4/source/player.js)、[`labeled-navigation.js`](dog-workbench/1.0.18.4/source/labeled-navigation.js)、[`workbench-shortcuts.js`](dog-workbench/1.0.18.4/source/workbench-shortcuts.js) |
+| 批量标注和进度 | 一键活动先锁定符合条件的行，逐条等待原网页回显，再记录进度。进度使用 `chrome.storage.local` 和网页本地备份，并校验写入结果。 | [`review.js`](dog-workbench/1.0.18.4/source/review.js)、[`storage.js`](dog-workbench/1.0.18.4/source/storage.js) |
+| 批量通过和撤销 | `B`／`W` 共用已标注列表的筛选检查、逐条回显校验和翻页流程。`B` 使用原行的「通过」，并处理可识别的单条确认框。任务或筛选变化时停止。 | [`workbench-shortcuts.js`](dog-workbench/1.0.18.4/source/workbench-shortcuts.js)、[`labeled-navigation.js`](dog-workbench/1.0.18.4/source/labeled-navigation.js) |
+| 提交和跳转 | `N` 调用原网页的提交与确认控件。流程按阶段记录在 `sessionStorage`，每次点击前核对任务，防止页面跳转后重复执行。疑似片段还有待确认时，提交前会提示。 | [`flow.js`](dog-workbench/1.0.18.4/source/flow.js)、[`workbench.js`](dog-workbench/1.0.18.4/source/workbench.js)、[`suspect-gate.js`](dog-workbench/1.0.18.4/source/suspect-gate.js) |
 
-部分疑似片段页面缺少可用的抓挠细分类控件。此时，扩展后台先核对来源站点，再让工作台页面处理当前片段，并回查标注结果。[抓挠兼容模块](dog-workbench/1.0.18.3/source/scratch-main.js)
+部分疑似片段页面缺少可用的抓挠细分类控件。此时，扩展后台先核对来源站点，再让工作台页面处理当前片段，并回查标注结果。[抓挠兼容模块](dog-workbench/1.0.18.4/source/scratch-main.js)
